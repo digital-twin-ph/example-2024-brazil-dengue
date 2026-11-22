@@ -970,8 +970,8 @@
           "select": "product"
         },
         {
-          "click": "#satellite-find",
-          "label": "Find satellite products",
+          "click": "#configure-step",
+          "label": "Configure…",
           "opens": "Find satellite products"
         },
         {
@@ -1304,8 +1304,8 @@
           "select": "product"
         },
         {
-          "click": "#satellite-find",
-          "label": "Find satellite products",
+          "click": "#configure-step",
+          "label": "Configure…",
           "opens": "Find satellite products"
         },
         {
@@ -2262,8 +2262,8 @@
           "select": "product16"
         },
         {
-          "click": "#satellite-find",
-          "label": "Find satellite products",
+          "click": "#configure-step",
+          "label": "Configure…",
           "opens": "Find satellite products"
         },
         {
