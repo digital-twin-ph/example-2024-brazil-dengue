@@ -1,6 +1,6 @@
 # Dengue in Rio de Janeiro state, Brazil, 2024
 
-A worked example for [Fieldwork](https://github.com/digital-twin-ph/fieldwork), in progress: weekly dengue cases in
+A worked example for [Fieldwork](https://github.com/fieldwork-app/fieldwork), in progress: weekly dengue cases in
 the 92 municipalities of Rio de Janeiro state in 2024, Brazil's largest dengue epidemic on record, and the satellite
 measures of temperature and vegetation published beside them.
 
