@@ -379,12 +379,6 @@
           "dialog": "Value columns"
         },
         {
-          "fill": "table-measure-key",
-          "label": "Name for the column holding the variable names",
-          "value": "variable",
-          "dialog": "Tabular data"
-        },
-        {
           "click": "#table-save",
           "label": "Apply",
           "dialog": "Tabular data"
@@ -462,7 +456,7 @@
         {
           "choose": "select-key",
           "label": "Key column to choose by",
-          "value": "variable"
+          "value": "measure"
         },
         {
           "click": "label:has(> input[data-select-value=\"casos\"])",
@@ -497,7 +491,7 @@
           "label": "Key columns to keep",
           "values": [
             "municipio",
-            "variable"
+            "measure"
           ],
           "dialog": "Total within groups"
         },
@@ -528,7 +522,7 @@
         {
           "choose": "select-key",
           "label": "Key column to choose by",
-          "value": "variable"
+          "value": "measure"
         },
         {
           "click": "label:has(> input[data-select-value=\"pop\"])",
@@ -563,7 +557,7 @@
           "label": "Key columns to keep",
           "values": [
             "municipio",
-            "variable"
+            "measure"
           ],
           "dialog": "Total within groups"
         },
@@ -642,7 +636,7 @@
         {
           "choose": "rate-measure",
           "label": "Key column holding the measure names",
-          "value": "variable",
+          "value": "measure",
           "dialog": "Rate with a denominator"
         },
         {
