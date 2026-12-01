@@ -1,0 +1,658 @@
+{
+ "schema": "fieldwork/project-notes/1",
+ "made": "The first fifteen notes are the conclusions of notes/what-aedes-mosquitoes-meet.md, as the project carried them on 2026-11-07 (commit 8c9a64a); they were lost from the project file in the re-export of 2026-11-11 and are restored here unchanged. The three satellite notes were drafted with Claude (Anthropic) on 2026-12-01 at the project author's request, written as authored notes, from the CEOS mission database's Terra and Aqua records and the orbit guide in JLT's EO Satellite Guide (commit 684833c), and from LP DAAC's MOD13Q1 page; their numbers are this example's own run. They have not been reviewed.",
+ "notes": [
+  {
+   "kind": "authored",
+   "id": "aedes-what-the-mosquito-meets",
+   "section": "Introduction",
+   "fn": "context",
+   "words": "points",
+   "argument": "reports",
+   "text": "Laboratory and mechanistic work agrees on what temperature does to *Aedes aegypti* and the dengue virus it carries: transmission rises with air temperature to a peak near 29 °C and stops below about 18 °C and above about 35 °C, where adult survival collapses. At the same weekly mean, a wide daily range lowers transmission when the mean is warm and raises it when the mean is cool, and low humidity shortens adult life. These are responses to the air where adults rest and to the water where larvae grow, not to any weekly average of a satellite or station series.",
+   "works": [
+    {
+     "citation": {
+      "type": "article",
+      "authors": [
+       {
+        "family": "Mordecai",
+        "given": "Erin A."
+       },
+       {
+        "family": "Cohen",
+        "given": "Jeremy M."
+       },
+       {
+        "family": "Evans",
+        "given": "Michelle V."
+       }
+      ],
+      "title": "Detecting the impact of temperature on transmission of Zika, dengue, and chikungunya using mechanistic models",
+      "container": "PLoS Neglected Tropical Diseases",
+      "etAl": true,
+      "volume": "11",
+      "issue": "4",
+      "doi": "10.1371/journal.pntd.0005568"
+     },
+     "published": "2017",
+     "url": "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0005568",
+     "retrieved": "2026-11-07"
+    },
+    {
+     "citation": {
+      "type": "article",
+      "authors": [
+       {
+        "family": "Lambrechts",
+        "given": "Louis"
+       },
+       {
+        "family": "Paaijmans",
+        "given": "Krijn P."
+       },
+       {
+        "family": "Fansiri",
+        "given": "Thanyalak"
+       }
+      ],
+      "title": "Impact of daily temperature fluctuations on dengue virus transmission by Aedes aegypti",
+      "container": "Proceedings of the National Academy of Sciences of the United States of America",
+      "etAl": true,
+      "volume": "108",
+      "issue": "18",
+      "doi": "10.1073/pnas.1101377108"
+     },
+     "published": "2011",
+     "url": "https://europepmc.org/article/PMC/PMC3088608",
+     "retrieved": "2026-11-07"
+    },
+    {
+     "citation": {
+      "type": "article",
+      "authors": [
+       {
+        "family": "Carrington",
+        "given": "Lauren B."
+       },
+       {
+        "family": "Armijos",
+        "given": "M. Veronica"
+       },
+       {
+        "family": "Lambrechts",
+        "given": "Louis"
+       }
+      ],
+      "title": "Fluctuations at a low mean temperature accelerate dengue virus transmission by Aedes aegypti",
+      "container": "PLoS Neglected Tropical Diseases",
+      "etAl": true,
+      "volume": "7",
+      "issue": "4",
+      "doi": "10.1371/journal.pntd.0002190"
+     },
+     "published": "2013",
+     "url": "https://europepmc.org/article/PMC/PMC3636080",
+     "retrieved": "2026-11-07"
+    },
+    {
+     "citation": {
+      "type": "article",
+      "authors": [
+       {
+        "family": "Schmidt",
+        "given": "Chris A."
+       },
+       {
+        "family": "Comeau",
+        "given": "Genevieve"
+       },
+       {
+        "family": "Monaghan",
+        "given": "Andrew J."
+       }
+      ],
+      "title": "Effects of desiccation stress on adult female longevity in Aedes aegypti and Ae. albopictus (Diptera: Culicidae): results of a systematic review and pooled survival analysis",
+      "container": "Parasites & Vectors",
+      "etAl": true,
+      "volume": "11",
+      "doi": "10.1186/s13071-018-2808-6"
+     },
+     "published": "2018",
+     "url": "https://europepmc.org/article/PMC/PMC5918765",
+     "retrieved": "2026-11-07"
+    }
+   ],
+   "relatesTo": [
+    "aedes-exposure-is-daytime-lst",
+    "aedes-one-slope-per-degree"
+   ]
+  },
+  {
+   "kind": "authored",
+   "id": "aedes-exposure-is-daytime-lst",
+   "section": "Methods",
+   "fn": "method",
+   "text": "The lag and lead models take their temperature from `LST_Day_1km`: MODIS daytime land-surface temperature in 8-day clear-sky composites, read over each municipality and related to every week whose dates fall in the period. A week whose period has no clear-sky value has no exposure and is left out. Land-surface temperature is the skin temperature of roofs, roads and canopy at about the time of the satellite pass, not the air temperature the laboratory curves are drawn against.",
+   "relatesTo": [
+    "aedes-lst-runs-warm",
+    "aedes-cloudy-weeks-drop-out"
+   ]
+  },
+  {
+   "kind": "authored",
+   "id": "aedes-tempmed-source",
+   "section": "Methods",
+   "fn": "source",
+   "words": "points",
+   "argument": "reports",
+   "text": "`tempmed` is InfoDengue’s own weekly temperature, which the dataset’s authors requested from InfoDengue’s alertcity API one municipality at a time. InfoDengue’s pilot in the city of Rio de Janeiro took weekly minimum temperature from four airport weather stations, one for each group of health districts, and noted that the districts served by one station read cooler, possibly because of that station. InfoDengue now takes climate through Mosqlimate from ERA5 reanalysis averaged over each municipality. When the source changed, and whether earlier weeks were recomputed, is not stated. Validation Lab check 37 fits `tempmed`; the lag workflows do not.",
+   "works": [
+    {
+     "citation": {
+      "type": "article",
+      "authors": [
+       {
+        "family": "Codeço",
+        "given": "Cláudia T."
+       }
+      ],
+      "title": "InfoDengue: a nowcasting system for the surveillance of dengue fever transmission",
+      "container": "bioRxiv",
+      "etAl": true,
+      "doi": "10.1101/046193"
+     },
+     "published": "2016",
+     "url": "https://www.biorxiv.org/content/10.1101/046193v1.full",
+     "retrieved": "2026-11-07"
+    }
+   ]
+  },
+  {
+   "kind": "authored",
+   "id": "aedes-chirps-in-rio",
+   "section": "Methods",
+   "fn": "source",
+   "words": "points",
+   "argument": "reports",
+   "text": "`precip_total_semana` is CHIRPS v2.0 rainfall at the grid cell nearest each municipality’s coordinates, summed over each week with a missing day counted as zero. Against five rain gauges in Niterói and São Gonçalo over 2005–2018, monthly CHIRPS totals correlated at 0.71 to 0.87 and overestimated at every gauge, by 3.9% to 51.7%, worst at the seafront; the authors point to coastal position and terrain. No open study tests CHIRPS at weekly scale in the state.",
+   "works": [
+    {
+     "citation": {
+      "type": "article",
+      "authors": [
+       {
+        "family": "Tórnio",
+        "given": "Carlos Augusto Abreu"
+       },
+       {
+        "family": "Kede",
+        "given": "Maria Luiza Félix Marques"
+       },
+       {
+        "family": "Silva de Souza",
+        "given": "Lucio"
+       }
+      ],
+      "title": "Avaliação do desempenho das estimativas de precipitação do produto CHIRPS para os municípios de São Gonçalo e Niterói (RJ)",
+      "container": "Revista Brasileira de Climatologia",
+      "volume": "34",
+      "doi": "10.55761/abclima.v34i20.17317"
+     },
+     "published": "2024",
+     "url": "https://ojs.ufgd.edu.br/rbclima/article/download/17317/9936/62569",
+     "retrieved": "2026-11-07"
+    }
+   ]
+  },
+  {
+   "kind": "authored",
+   "id": "aedes-lst-runs-warm",
+   "section": "Discussion",
+   "fn": "limitation",
+   "text": "Daytime land-surface temperature is the temperature of surfaces at the satellite’s pass, warmer than the air by day and most of all over roofs and roads, and it measures the daily peak that indoor resting places damp. Validation studies find night-time values agree with minimum air temperature better than daytime values agree with maximum; they are listed in the review this project’s notes rest on. No open study calibrates MODIS land-surface temperature against air temperature in a Brazilian city, so a rate ratio per °C of `LST_Day_1km` cannot be placed on the scale of the laboratory curves.",
+   "relatesTo": [
+    "aedes-exposure-is-daytime-lst",
+    "aedes-review"
+   ]
+  },
+  {
+   "kind": "authored",
+   "id": "aedes-cloudy-weeks-drop-out",
+   "section": "Discussion",
+   "fn": "limitation",
+   "text": "Because the exposure exists only for clear-sky periods, the weeks kept are the clearer, drier ones, and cloudy wet-season weeks, when cases peak, are left out more often. The weeks used are therefore not a random sample of weeks with respect to rainfall or cases. An 8-day composite also spans week boundaries, so neighbouring weeks share an exposure value, which is one built-in reason a lead can match lag 0.",
+   "relatesTo": [
+    "aedes-exposure-is-daytime-lst",
+    "aedes-leads-and-lags"
+   ]
+  },
+  {
+   "kind": "authored",
+   "id": "aedes-resting-sites-differ",
+   "section": "Discussion",
+   "fn": "limitation",
+   "words": "points",
+   "argument": "reports",
+   "relatesTo": [
+    "aedes-proxy-error-not-random"
+   ],
+   "text": "Where temperature was logged at the places mosquitoes rest, indoors or under vegetation, it differed from the weather station by enough to change modelled transmission: in Athens, Georgia, the station read warmer and drier than vegetated resting sites in summer, and a model driven by the station put transmission potential above one driven by the loggers in every month. The difference changed with season and land cover. Neither study was made in Brazil or measured indoor air, where *Ae. aegypti* mostly rests.",
+   "works": [
+    {
+     "citation": {
+      "type": "article",
+      "authors": [
+       {
+        "family": "Murdock",
+        "given": "Courtney C."
+       },
+       {
+        "family": "Evans",
+        "given": "Michelle V."
+       },
+       {
+        "family": "McClanahan",
+        "given": "Taylor D."
+       }
+      ],
+      "title": "Fine-scale variation in microclimate across an urban landscape shapes variation in mosquito population dynamics and the potential of Aedes albopictus to transmit arboviral disease",
+      "container": "PLoS Neglected Tropical Diseases",
+      "etAl": true,
+      "volume": "11",
+      "issue": "5",
+      "doi": "10.1371/journal.pntd.0005640"
+     },
+     "published": "2017",
+     "url": "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0005640",
+     "retrieved": "2026-11-07"
+    },
+    {
+     "citation": {
+      "type": "article",
+      "authors": [
+       {
+        "family": "Wimberly",
+        "given": "Michael C."
+       },
+       {
+        "family": "Davis",
+        "given": "Justin K."
+       },
+       {
+        "family": "Evans",
+        "given": "Michelle V."
+       }
+      ],
+      "title": "Land cover affects microclimate and temperature suitability for arbovirus transmission in an urban landscape",
+      "container": "PLoS Neglected Tropical Diseases",
+      "etAl": true,
+      "volume": "14",
+      "issue": "9",
+      "doi": "10.1371/journal.pntd.0008614"
+     },
+     "published": "2020",
+     "url": "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0008614",
+     "retrieved": "2026-11-07"
+    }
+   ]
+  },
+  {
+   "kind": "authored",
+   "id": "aedes-proxy-error-not-random",
+   "section": "Discussion",
+   "fn": "limitation",
+   "argument": "own",
+   "text": "For this study, that means the error in the temperature the models use is unlikely to be the same everywhere: it plausibly differs between hot and cool municipalities, and between indoors and out, so it may bias the rate ratios rather than only blur them. Which way, and by how much, nothing here measures.",
+   "relatesTo": [
+    "aedes-resting-sites-differ",
+    "aedes-lst-runs-warm"
+   ]
+  },
+  {
+   "kind": "authored",
+   "id": "aedes-larvae-meet-water",
+   "section": "Discussion",
+   "fn": "limitation",
+   "words": "points",
+   "argument": "reports",
+   "relatesTo": [
+    "aedes-rainfall-is-weather"
+   ],
+   "text": "Larvae meet water, not air or rain. In Rio de Janeiro, the volume and organic carbon of household containers drove the number of immature mosquitoes; and in Goiânia, tanks, gutters and roofs that people fill were under 40% of positive containers but over 70% of pupae.",
+   "works": [
+    {
+     "citation": {
+      "type": "article",
+      "authors": [
+       {
+        "family": "David",
+        "given": "Mariana Rocha"
+       },
+       {
+        "family": "Dantas",
+        "given": "Edson Santos"
+       },
+       {
+        "family": "Maciel-de-Freitas",
+        "given": "Rafael"
+       }
+      ],
+      "title": "Influence of larval habitat environmental characteristics on Culicidae immature abundance and body size of adult Aedes aegypti",
+      "container": "Frontiers in Ecology and Evolution",
+      "etAl": true,
+      "volume": "9",
+      "doi": "10.3389/fevo.2021.626757"
+     },
+     "published": "2021",
+     "url": "https://www.frontiersin.org/articles/10.3389/fevo.2021.626757",
+     "retrieved": "2026-11-07"
+    },
+    {
+     "citation": {
+      "type": "article",
+      "authors": [
+       {
+        "family": "Pilger",
+        "given": "Daniel"
+       },
+       {
+        "family": "Lenhart",
+        "given": "Audrey"
+       },
+       {
+        "family": "Manrique-Saide",
+        "given": "Pablo"
+       }
+      ],
+      "title": "Is routine dengue vector surveillance in central Brazil able to accurately monitor the Aedes aegypti population? Results from a pupal productivity survey",
+      "container": "Tropical Medicine & International Health",
+      "etAl": true,
+      "doi": "10.1111/j.1365-3156.2011.02818.x"
+     },
+     "published": "2011",
+     "url": "https://researchonline.lshtm.ac.uk/id/eprint/448",
+     "retrieved": "2026-11-07"
+    }
+   ]
+  },
+  {
+   "kind": "authored",
+   "id": "aedes-rainfall-is-weather",
+   "section": "Discussion",
+   "fn": "limitation",
+   "argument": "own",
+   "text": "For this study, that means `precip_total_semana`, rainfall on one satellite grid cell, cannot see the water people store, so it is an adjustment for weather rather than a measure of breeding sites.",
+   "relatesTo": [
+    "aedes-larvae-meet-water",
+    "aedes-chirps-in-rio"
+   ]
+  },
+  {
+   "kind": "authored",
+   "id": "aedes-drought-later",
+   "section": "Discussion",
+   "fn": "limitation",
+   "words": "points",
+   "argument": "reports",
+   "relatesTo": [
+    "aedes-models-miss-drought"
+   ],
+   "text": "Across 558 microregions of Brazil over 2001–2019, extremely wet conditions raised dengue risk within the following three months and extreme drought raised it three to five months later, the drought effect stronger in highly urbanised microregions (relative risk 1.60 against 1.15 in rural ones). The authors attribute the drought effect to water stored at home during shortages; neither storage nor mosquitoes were measured.",
+   "works": [
+    {
+     "citation": {
+      "type": "article",
+      "authors": [
+       {
+        "family": "Lowe",
+        "given": "Rachel"
+       },
+       {
+        "family": "Lee",
+        "given": "Sophie A."
+       },
+       {
+        "family": "O'Reilly",
+        "given": "Kathleen M."
+       }
+      ],
+      "title": "Combined effects of hydrometeorological hazards and urbanisation on dengue risk in Brazil: a spatiotemporal modelling study",
+      "container": "The Lancet Planetary Health",
+      "etAl": true,
+      "volume": "5",
+      "issue": "4",
+      "pages": "e209-e219",
+      "doi": "10.1016/S2542-5196(20)30292-8"
+     },
+     "published": "2021",
+     "url": "https://researchonline.lshtm.ac.uk/id/eprint/4660590/1/2021_lowe_LancetPlanHealth.pdf",
+     "retrieved": "2026-11-07"
+    }
+   ]
+  },
+  {
+   "kind": "authored",
+   "id": "aedes-models-miss-drought",
+   "section": "Discussion",
+   "fn": "limitation",
+   "argument": "own",
+   "text": "For this study, that means the models say nothing about drought: they adjust for the same week’s rainfall only, and strata of municipality, year and month absorb most of a slow effect that arrives months later.",
+   "relatesTo": [
+    "aedes-drought-later"
+   ]
+  },
+  {
+   "kind": "authored",
+   "id": "aedes-one-slope-per-degree",
+   "section": "Discussion",
+   "fn": "limitation",
+   "words": "points",
+   "argument": "own",
+   "text": "A Poisson model with one rate ratio per degree assumes the same proportional change at every temperature, while the laboratory curve rises, peaks and falls. Field studies that let the response bend, in Barbados and in Minas Gerais, found non-linear and delayed effects, two of them favouring minimum over mean temperature; none in Brazil has shown the fall above 29 °C. One slope across cool highland and warm lowland municipalities averages places on different parts of the curve.",
+   "works": [
+    {
+     "citation": {
+      "type": "article",
+      "authors": [
+       {
+        "family": "Mordecai",
+        "given": "Erin A."
+       },
+       {
+        "family": "Cohen",
+        "given": "Jeremy M."
+       },
+       {
+        "family": "Evans",
+        "given": "Michelle V."
+       }
+      ],
+      "title": "Detecting the impact of temperature on transmission of Zika, dengue, and chikungunya using mechanistic models",
+      "container": "PLoS Neglected Tropical Diseases",
+      "etAl": true,
+      "volume": "11",
+      "issue": "4",
+      "doi": "10.1371/journal.pntd.0005568"
+     },
+     "published": "2017",
+     "url": "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0005568",
+     "retrieved": "2026-11-07"
+    },
+    {
+     "citation": {
+      "type": "article",
+      "authors": [
+       {
+        "family": "Lowe",
+        "given": "Rachel"
+       },
+       {
+        "family": "Gasparrini",
+        "given": "Antonio"
+       },
+       {
+        "family": "Van Meerbeeck",
+        "given": "Cédric J."
+       }
+      ],
+      "title": "Nonlinear and delayed impacts of climate on dengue risk in Barbados: a modelling study",
+      "container": "PLoS Medicine",
+      "etAl": true,
+      "volume": "15",
+      "issue": "7",
+      "doi": "10.1371/journal.pmed.1002613"
+     },
+     "published": "2018",
+     "url": "https://europepmc.org/article/PMC/PMC6049902",
+     "retrieved": "2026-11-07"
+    },
+    {
+     "citation": {
+      "type": "article",
+      "authors": [
+       {
+        "family": "Gomes",
+        "given": "Hélio"
+       }
+      ],
+      "title": "Relationship between air temperature and dengue incidence: time series study in Minas Gerais, Brazil (2010–2019)",
+      "container": "Cadernos de Saúde Pública",
+      "etAl": true,
+      "volume": "40",
+      "doi": "10.1590/0102-311xpt076723"
+     },
+     "published": "2024",
+     "url": "https://europepmc.org/article/PMC/PMC10962433",
+     "retrieved": "2026-11-07"
+    }
+   ],
+   "relatesTo": [
+    "aedes-what-the-mosquito-meets"
+   ]
+  },
+  {
+   "kind": "authored",
+   "id": "aedes-leads-and-lags",
+   "section": "Discussion",
+   "fn": "finding",
+   "text": "Over 2010–2025, the rate ratio per °C of daytime land-surface temperature was 1.004 (1.002–1.006) at lag 0 and 1.005 for each of the two leads, temperature taken after the cases. An association of that size therefore arises without temperature causing cases, so lag 0 cannot be read as transmission. The coefficients 6 and 8 weeks before (1.021 and 1.020) sit in the window the biology points to and above the leads, which is weak support only: each lag is fitted in its own model and carries its neighbours’ effects, and the errors allow for overdispersion but not for correlation between weeks or between neighbouring municipalities.",
+   "relatesTo": [
+    "aedes-cloudy-weeks-drop-out"
+   ]
+  },
+  {
+   "kind": "authored",
+   "id": "aedes-review",
+   "section": "Discussion",
+   "fn": "context",
+   "text": "The notes on what a mosquito meets rest on a review of open literature, ranked by strength of evidence and marking which works were read in full and which only in abstract: notes/what-aedes-mosquitoes-meet.md in the example repository. It also lists options the evidence supports and nothing here has chosen: night-time land-surface temperature or air temperature as a comparison exposure, errors allowing for correlation, a non-linear lag model, and a drought index."
+  },
+  {
+   "kind": "authored",
+   "id": "satellites-terra-and-aqua",
+   "section": "Methods",
+   "fn": "source",
+   "words": "points",
+   "argument": "reports",
+   "text": "The ground temperatures come from MODIS, one instrument flown on two NASA satellites, Terra (launched 1999) and Aqua (2002). Both are in sun-synchronous orbits about 705 km up: each passes over a place at about the same local time every day, so its readings can be compared from one day to the next. Terra crosses the equator going south in the mid-morning, Aqua going north in the early afternoon. The CEOS mission database gives 09:00 to 09:30 for Terra and 13:50 for Aqua, as of November 2026; both have drifted from the 10:30 and 13:30 they were designed for, so neither is the exact hour of a 2024 reading.",
+   "works": [
+    {
+     "citation": {
+      "type": "dataset",
+      "authors": [
+       {
+        "family": "Committee on Earth Observation Satellites"
+       }
+      ],
+      "title": "Terra: mission summary, CEOS Missions, Instruments and Measurements (MIM) database"
+     },
+     "published": "2026",
+     "url": "https://database.eohandbook.com/database/missionsummary.aspx?missionID=204",
+     "retrieved": "2026-12-01",
+     "note": "Read in the snapshot of 2026-11-03 kept by JLT's EO Satellite Guide (data/mission-registry.json, commit 684833c), CC BY 4.0."
+    },
+    {
+     "citation": {
+      "type": "dataset",
+      "authors": [
+       {
+        "family": "Committee on Earth Observation Satellites"
+       }
+      ],
+      "title": "Aqua: mission summary, CEOS Missions, Instruments and Measurements (MIM) database"
+     },
+     "published": "2026",
+     "url": "https://database.eohandbook.com/database/missionsummary.aspx?missionID=206",
+     "retrieved": "2026-12-01",
+     "note": "Read in the snapshot of 2026-11-03 kept by JLT's EO Satellite Guide (data/mission-registry.json, commit 684833c), CC BY 4.0."
+    },
+    {
+     "citation": {
+      "type": "webpage",
+      "authors": [
+       {
+        "family": "Tobias",
+        "given": "J. L."
+       }
+      ],
+      "title": "Orbit colors and what they mean, JupyterLite EO Satellite Guide"
+     },
+     "published": "2026",
+     "url": "https://github.com/jltobias/JupyterLite-EO-Satellite-Guide/blob/684833c9013bfa003bddeb7ff20edb2d4fad3347/book/orbit-guide.md",
+     "retrieved": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "kind": "authored",
+   "id": "satellites-two-measurements",
+   "section": "Discussion",
+   "fn": "limitation",
+   "words": "points",
+   "argument": "own",
+   "text": "Terra and Aqua are two measurements, not two copies of one. Over the 92 municipalities in 2024, Aqua read hotter than Terra in 92% of the 3,941 eight-day periods where both had a value, by a median of 3.6 °C: the ground in the early afternoon is hotter than in the mid-morning. The workflows keep the two apart and never average them, and the lag workflows use Terra only.",
+   "works": []
+  },
+  {
+   "kind": "authored",
+   "id": "satellites-terra-ending",
+   "section": "Discussion",
+   "fn": "limitation",
+   "words": "points",
+   "argument": "reports",
+   "text": "Terra is near the end of its life. NASA's LP DAAC states that Terra acquisitions cease on 1 December 2026; the CEOS database, as of 3 November 2026, gives September 2027. A study repeating these workflows after Terra stops will have Aqua alone, and Aqua's afternoon readings run warmer.",
+   "works": [
+    {
+     "citation": {
+      "type": "webpage",
+      "authors": [
+       {
+        "family": "NASA LP DAAC"
+       }
+      ],
+      "title": "MOD13Q1 v061: MODIS/Terra Vegetation Indices 16-Day L3 Global 250m SIN Grid"
+     },
+     "published": "2026",
+     "url": "https://lpdaac.usgs.gov/products/mod13q1v061/",
+     "retrieved": "2026-11-18"
+    },
+    {
+     "citation": {
+      "type": "dataset",
+      "authors": [
+       {
+        "family": "Committee on Earth Observation Satellites"
+       }
+      ],
+      "title": "Terra: mission summary, CEOS Missions, Instruments and Measurements (MIM) database"
+     },
+     "published": "2026",
+     "url": "https://database.eohandbook.com/database/missionsummary.aspx?missionID=204",
+     "retrieved": "2026-12-01",
+     "note": "Read in the snapshot of 2026-11-03 kept by JLT's EO Satellite Guide (data/mission-registry.json, commit 684833c), CC BY 4.0."
+    }
+   ]
+  }
+ ]
+}

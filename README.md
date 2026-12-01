@@ -15,9 +15,11 @@ experiment 180.
 | --- | --- | --- |
 | How did the 2024 epidemic unfold across the state? | 4 | Notified cases summed over the 92 municipalities, week by week: 51 weeks, the peak in the week starting 18 February |
 | Where was incidence highest? | 11 | Notified cases per 100,000 residents in 2024, by municipality, on a map: from 54.6 in Nilópolis to 15,081 in Resende; 2,551 for the state as a whole |
-| How hot was the ground in each municipality? | 5 | MODIS land surface temperature over each municipality, every 8-day period of 2024 from Terra and Aqua: the mean of the 1 km cells whose centre is in it that passed the quality rule, how many cells it rests on and how many days were clear. 8,188 rows from 180 files, read in about 4 minutes in a browser |
+| How hot was the ground in each municipality? | 15 | MODIS land surface temperature over each municipality, every 8-day period of 2024 from Terra and Aqua: the mean of the 1 km cells whose centre is in it that passed the quality rule, how many cells it rests on and how many days were clear. 8,188 rows from 180 files, read in about 4 minutes in a browser. Two maps: Terra through 2024, period by period, and each municipality's median. Four charts of every row: every value through the year, the range of each municipality, a heat map of municipality by period (one satellite at a time), and Terra against Aqua; a municipality can be picked out in each |
 | Did warmer ground weeks earlier go with more cases? | 14 | Weekly cases beside Terra's land surface temperature 0, 2, 4, 6 and 8 weeks earlier, matched to the 8-day period containing each week's Wednesday, and Poisson models with municipality and month, drawn as a lag-response plot. Two leads, the temperature 2 and 4 weeks *after* each week, are a falsification test, and it fails: 1.061 per 1 °C 2 weeks after against 1.063 at 8 weeks before. Not an effect: see below |
 | Across sixteen years, did warmer ground weeks earlier go with more cases? | 18 | Weekly cases 2010–2025 beside Terra's land surface temperature at the same lags and leads, each week compared only with weeks of the same municipality, month and year, adjusted for that week's rainfall: 1.020 per 1 °C at 8 weeks before and 1.021 at 6, 0.989 at 4, 1.005 for both leads. The leads are a quarter the size of 2024's. Not an effect: see below |
+
+| Is the ground cooler where the land is higher? | 11 | Each municipality's mean surface height from Copernicus DEM (90 m), beside its median Terra ground temperature for 2024, drawn as two numbers against each other. The DEM is a surface model: roofs and treetops, not the ground under them, and water inside an outline is stored as 0 m |
 
 The first four keep to epidemiological year 2024, 31 December 2023 to 28 December 2024, which leaves out the doubled week. The
 incidence is a ratio, not a proportion: a notification is an event, and one person can be notified twice. Cases are
@@ -53,7 +55,9 @@ Each step is in `manual.json`, which Fieldwork shows as this example's Manual ta
 | `provenance.json` | Where each came from, the digests, and what was found in them |
 | `manual.json` | The steps that build each workflow from an empty canvas |
 | `fieldwork-project.json.gz` | The Fieldwork project |
-| `notes/what-aedes-mosquitoes-meet.md` | A review of open literature on what the mosquito meets, set against the proxies in these models; the project's Notes tab carries its conclusions, fifteen notes |
+| `notes/what-aedes-mosquitoes-meet.md` | A review of open literature on what the mosquito meets, set against the proxies in these models |
+| `notes/project-notes.json` | The project's 18 notes, as the Notes tab shows them: the review's fifteen conclusions, lost from the project file on 2026-11-11 and restored on 2026-12-01, and three on the satellites Terra and Aqua, drafted with Claude at the author's request and not yet reviewed |
+| `scripts/build_project.mjs` | Adds the maps, charts, elevation workflow and notes to the project, and runs every workflow before writing it |
 
 ## Reading the data
 
@@ -74,5 +78,8 @@ Each step is in `manual.json`, which Fieldwork shows as this example's Manual ta
 Data from Sánchez-Marqués R, Sánchez JS, DATASET_MULTIMODAL_V8, Zenodo 2026, doi:10.5281/zenodo.22029053, CC BY 4.0;
 counts from InfoDengue. Boundaries from geoBoundaries (Runfola et al. 2020), from IBGE, CC BY 3.0 IGO. Land surface temperature from
 MODIS MOD11A2 and MYD11A2 v061 (Wan, Hook and Hulley 2021, doi:10.5067/MODIS/MOD11A2.061 and
-doi:10.5067/MODIS/MYD11A2.061), NASA LP DAAC, read from Microsoft Planetary Computer; open without restriction. See
+doi:10.5067/MODIS/MYD11A2.061), NASA LP DAAC, read from Microsoft Planetary Computer; open without restriction. Surface
+height from Copernicus DEM GLO-90, read from Microsoft Planetary Computer (OpenTopography's dataset page names it
+doi:10.5069/G9028PQB); its licence was not read from its producer. Terra's and Aqua's orbits from the CEOS Missions,
+Instruments and Measurements database (CC BY 4.0), in the snapshot kept by JLT's EO Satellite Guide. See
 `NOTICE.txt`.
