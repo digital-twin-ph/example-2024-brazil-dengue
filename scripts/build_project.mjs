@@ -81,10 +81,22 @@ const heights = add(elevation, 'sample_raster', 640, 620, {label: 'Height of eac
 edge(elevation, area.id, heights.id, 'area'); edge(elevation, dem.id, heights.id, 'files');
 const relate = add(elevation, 'relate_table', 1540, 260, {label: 'Height beside median ground temperature', on: 'municipio', bring: 'elevation_m'});
 edge(elevation, median.id, relate.id, 'records'); edge(elevation, heights.id, relate.id, 'related');
-const scatter = add(elevation, 'chart_output', 1840, 260, {label: 'Height against median ground temperature', figure: 'xy', renderer: 'vega-lite',
-  points: {x: 'elevation_m', pickBy: 'municipio'}, xAxisTitle: 'Mean surface height, m (Copernicus DEM)',
-  chartTitle: 'Mean surface height against median daytime ground temperature, 92 municipalities, 2024'});
-edge(elevation, relate.id, scatter.id, 'records');
+// CASES PER 100,000 BESIDE EACH POINT (the practitioner, 2026-12-01: "Can we make this graph color its points by mean
+// number of cases?", then cases per 100,000 chosen, since a mean of cases mostly measures how many people live there).
+// Workflow 2's steps to its Rate, copied, and the rate related onto the height and temperature of each municipality.
+const incidence = byKey(2), upToRate = new Set();
+{ const rate = incidence.nodes.find(n => n.type === 'rate'); const walk = id => { if (upToRate.has(id)) return; upToRate.add(id);
+    for (const e of incidence.edges) if (e.to === id) walk(e.from); }; walk(rate.id); }
+for (const n of incidence.nodes) if (upToRate.has(n.id)) elevation.nodes.push({...structuredClone(n), y: n.y + 900});
+for (const e of incidence.edges) if (upToRate.has(e.from) && upToRate.has(e.to)) elevation.edges.push(structuredClone(e));
+const rateNode = incidence.nodes.find(n => n.type === 'rate');
+const withRate = add(elevation, 'relate_table', 1840, 260, {label: 'Cases per 100,000 beside each', on: 'municipio', rightOn: 'group',
+  bring: 'per 100,000 people', bringAs: 'cases_per_100000'});
+edge(elevation, relate.id, withRate.id, 'records'); edge(elevation, rateNode.id, withRate.id, 'related');
+const scatter = add(elevation, 'chart_output', 2140, 260, {label: 'Height against median ground temperature', figure: 'xy', renderer: 'vega-lite',
+  points: {x: 'elevation_m', shadeBy: 'cases_per_100000', pickBy: 'municipio'}, xAxisTitle: 'Mean surface height, m (Copernicus DEM)',
+  chartTitle: 'Height against median daytime ground temperature, shaded by dengue cases per 100,000, 2024'});
+edge(elevation, withRate.id, scatter.id, 'records');
 bundle.workflows.push({key: elevation.workflowKey, document: elevation});
 bundle.project.workflows.push(elevation.workflowKey);
 
@@ -113,9 +125,12 @@ async function withRows(document) {
 
 // EVERY WORKFLOW RUN before the file is written; a step that cannot compute stops the build, naming it.
 function readiness(areas) { return areas.map(a => ({subject: `urn:fieldwork:area:${a}`, predicate: 'urn:fieldwork:readyForSpatialAnalysis', object: 'true'})); }
+// ONLY=6 runs the sixth workflow alone, to see a failure without the sixteen-year one; the file is then not written.
+const only = process.env.ONLY;
 for (const w of bundle.workflows) {
   syncProjectManifest(w.document, true);
   validateWorkflow(w.document);
+  if (only && !w.key.endsWith(`/w${only}`)) continue;
   const t0 = Date.now();
   const run = await executeWorkflow(await withRows(w.document), async () => readiness(w.document.nodes.filter(n => n.type === 'study_area').map(n => n.id)));
   const failed = run.unfinished?.length ? run.unfinished.map(u => `${u.nodeId}: ${u.message}`).join('; ') : '';
@@ -124,6 +139,7 @@ for (const w of bundle.workflows) {
   for (const r of run.receipts) if (r.method && /chart_output|join_table|group_table|relate_table|sample_raster/.test(r.nodeId) && (w.key.endsWith('w3') || w.key.endsWith('w6')))
     console.log(`  ${r.nodeId}: ${r.method.slice(0, 260)}`);
 }
+if (only) { console.log('ONLY set: the file was not written.'); process.exit(0); }
 bundle.exportedAt = new Date().toISOString();
 bundle.project.changedAt = bundle.exportedAt;
 const text = JSON.stringify(bundle);

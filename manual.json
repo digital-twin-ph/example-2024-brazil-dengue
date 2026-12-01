@@ -3860,12 +3860,474 @@
           "dialog": "Relate a column from another table"
         },
         {
+          "note": "Each municipality's cases per 100,000 in 2024, as \"Where was incidence highest?\" computes them, to shade each point by. A mean of weekly cases would mostly measure how many people live there."
+        },
+        {
+          "note": "The same file, read wide: cases and population become rows of one variable column, so a rate can divide one by the other. The dialog notes that 92 rows repeat a municipality and week, the doubled week; read as wide they are kept, and reported in Data quality as duplicate records."
+        },
+        {
+          "add": "table_input",
+          "as": "wide"
+        },
+        {
+          "select": "wide"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Tabular data"
+        },
+        {
+          "click": "#table-tab-remote",
+          "label": "From an address",
+          "dialog": "Tabular data"
+        },
+        {
+          "fill": "table-url",
+          "label": "URL of a CSV, Stata file or zip",
+          "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2024-brazil-dengue/9b1581c8e0178dab243059f28bea93189e2b987f/data/dengue-rj-2024.csv",
+          "dialog": "Tabular data"
+        },
+        {
+          "click": "#table-fetch",
+          "label": "Fetch",
+          "dialog": "Tabular data"
+        },
+        {
+          "choose": "table-shape",
+          "label": "Shape of the file",
+          "value": "wide",
+          "shown": "Wide · one row per subject, a column per variable",
+          "dialog": "Tabular data"
+        },
+        {
+          "click": "#table-keys-choose",
+          "label": "Choose key columns…",
+          "dialog": "Tabular data",
+          "opens": "Key columns"
+        },
+        {
+          "fill": "table-keys-paste",
+          "label": "Columns to keep, pasted or typed",
+          "value": "data_iniSE, municipio",
+          "dialog": "Key columns"
+        },
+        {
+          "click": "#table-keys-keep",
+          "label": "Keep these",
+          "dialog": "Key columns"
+        },
+        {
+          "click": "#table-keys-done",
+          "label": "Done",
+          "dialog": "Key columns"
+        },
+        {
+          "click": "#table-values-choose",
+          "label": "Choose value columns…",
+          "dialog": "Tabular data",
+          "opens": "Value columns"
+        },
+        {
+          "fill": "table-values-paste",
+          "label": "Columns to keep, pasted or typed",
+          "value": "casos, pop",
+          "dialog": "Value columns"
+        },
+        {
+          "click": "#table-values-keep",
+          "label": "Keep these",
+          "dialog": "Value columns"
+        },
+        {
+          "click": "#table-values-done",
+          "label": "Done",
+          "dialog": "Value columns"
+        },
+        {
+          "click": "#table-save",
+          "label": "Apply",
+          "dialog": "Tabular data"
+        },
+        {
+          "note": "Epidemiological year 2024 again, which leaves out the doubled week."
+        },
+        {
+          "add": "select_rows",
+          "as": "year"
+        },
+        {
+          "connect": {
+            "from": "wide",
+            "to": "year",
+            "port": "records"
+          }
+        },
+        {
+          "select": "year"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Select rows by value"
+        },
+        {
+          "choose": "select-key",
+          "label": "Key column to choose by",
+          "value": "data_iniSE"
+        },
+        {
+          "choose": "select-mode",
+          "label": "Keep",
+          "value": "range",
+          "shown": "A range of dates"
+        },
+        {
+          "fill": "select-from",
+          "label": "From",
+          "value": "2023-12-31"
+        },
+        {
+          "fill": "select-to",
+          "label": "To",
+          "value": "2024-12-28"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Select rows by value"
+        },
+        {
+          "note": "Cases add up over the weeks; population does not. So each is totalled separately, cases summed and each municipality's population, the same every week, taken once as its maximum, and the two stacked again."
+        },
+        {
+          "add": "select_rows",
+          "as": "cases"
+        },
+        {
+          "connect": {
+            "from": "year",
+            "to": "cases",
+            "port": "records"
+          }
+        },
+        {
+          "select": "cases"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Select rows by value"
+        },
+        {
+          "choose": "select-key",
+          "label": "Key column to choose by",
+          "value": "measure"
+        },
+        {
+          "click": "label:has(> input[data-select-value=\"casos\"])",
+          "label": "casos"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Select rows by value"
+        },
+        {
+          "add": "group_table",
+          "as": "casesTotal"
+        },
+        {
+          "connect": {
+            "from": "cases",
+            "to": "casesTotal",
+            "port": "records"
+          }
+        },
+        {
+          "select": "casesTotal"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Total within groups"
+        },
+        {
+          "tick": "group-keep",
+          "label": "Key columns to keep",
+          "values": [
+            "municipio",
+            "measure"
+          ],
+          "dialog": "Total within groups"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Total within groups"
+        },
+        {
+          "add": "select_rows",
+          "as": "people"
+        },
+        {
+          "connect": {
+            "from": "year",
+            "to": "people",
+            "port": "records"
+          }
+        },
+        {
+          "select": "people"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Select rows by value"
+        },
+        {
+          "choose": "select-key",
+          "label": "Key column to choose by",
+          "value": "measure"
+        },
+        {
+          "click": "label:has(> input[data-select-value=\"pop\"])",
+          "label": "pop"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Select rows by value"
+        },
+        {
+          "add": "group_table",
+          "as": "population"
+        },
+        {
+          "connect": {
+            "from": "people",
+            "to": "population",
+            "port": "records"
+          }
+        },
+        {
+          "select": "population"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Total within groups"
+        },
+        {
+          "tick": "group-keep",
+          "label": "Key columns to keep",
+          "values": [
+            "municipio",
+            "measure"
+          ],
+          "dialog": "Total within groups"
+        },
+        {
+          "choose": "group-aggregate",
+          "label": "Aggregate",
+          "value": "maximum",
+          "shown": "Maximum",
+          "dialog": "Total within groups"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Total within groups"
+        },
+        {
+          "add": "append_rows",
+          "as": "both"
+        },
+        {
+          "connect": {
+            "from": "casesTotal",
+            "to": "both",
+            "port": "records"
+          }
+        },
+        {
+          "connect": {
+            "from": "population",
+            "to": "both",
+            "port": "records_2"
+          }
+        },
+        {
+          "note": "Notified cases per 100,000 residents in 2024. A ratio, not a proportion: a notification is an event, and one person can be notified twice."
+        },
+        {
+          "add": "rate",
+          "as": "incidence"
+        },
+        {
+          "select": "incidence"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Rate with a denominator"
+        },
+        {
+          "choose": "rate-source",
+          "label": "Records arrive as",
+          "value": "table",
+          "shown": "a table",
+          "dialog": "Rate with a denominator"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Rate with a denominator"
+        },
+        {
+          "connect": {
+            "from": "both",
+            "to": "incidence",
+            "port": "records"
+          }
+        },
+        {
+          "select": "incidence"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Rate with a denominator"
+        },
+        {
+          "choose": "rate-measure",
+          "label": "Key column holding the measure names",
+          "value": "measure",
+          "dialog": "Rate with a denominator"
+        },
+        {
+          "fill": "rate-numerator",
+          "label": "Numerator (what is counted)",
+          "value": "casos",
+          "dialog": "Rate with a denominator"
+        },
+        {
+          "fill": "rate-denominator",
+          "label": "Denominator (units at risk)",
+          "value": "pop",
+          "dialog": "Rate with a denominator"
+        },
+        {
+          "choose": "rate-unit",
+          "label": "The denominator counts",
+          "value": "people",
+          "dialog": "Rate with a denominator"
+        },
+        {
+          "choose": "rate-kind",
+          "label": "Kind",
+          "value": "ratio",
+          "shown": "ratio — events per unit, may exceed one",
+          "dialog": "Rate with a denominator"
+        },
+        {
+          "choose": "rate-multiplier",
+          "label": "Per",
+          "value": "100000",
+          "shown": "100,000",
+          "dialog": "Rate with a denominator"
+        },
+        {
+          "choose": "rate-group",
+          "label": "Group by (optional)",
+          "value": "municipio",
+          "dialog": "Rate with a denominator"
+        },
+        {
+          "fill": "rate-period",
+          "label": "Period the numerator covers",
+          "value": "epidemiological year 2024, weeks 2 to 52",
+          "dialog": "Rate with a denominator"
+        },
+        {
+          "fill": "rate-vintage",
+          "label": "Vintage of the denominator",
+          "value": "pop as InfoDengue reports it for 2024; the year of the estimate is not stated in the dataset",
+          "dialog": "Rate with a denominator"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Rate with a denominator"
+        },
+        {
+          "note": "The 92 municipalities, from geoBoundaries (IBGE, CC BY 3.0 IGO). Seven of their names are also municipalities in other states, so those are listed with where they lie: choose the ones near 22° S."
+        },
+        {
+          "add": "relate_table",
+          "as": "withRate"
+        },
+        {
+          "connect": {
+            "from": "beside",
+            "to": "withRate",
+            "port": "records"
+          }
+        },
+        {
+          "connect": {
+            "from": "incidence",
+            "to": "withRate",
+            "port": "related"
+          }
+        },
+        {
+          "run": true
+        },
+        {
+          "select": "withRate"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Relate a column from another table"
+        },
+        {
+          "choose": "relate-on",
+          "label": "Matched on, in the first table",
+          "value": "municipio",
+          "dialog": "Relate a column from another table"
+        },
+        {
+          "choose": "relate-right-on",
+          "label": "The same, in the second table",
+          "value": "group",
+          "dialog": "Relate a column from another table"
+        },
+        {
+          "choose": "relate-bring",
+          "label": "Bring across",
+          "value": "per 100,000 people",
+          "dialog": "Relate a column from another table"
+        },
+        {
+          "fill": "relate-bring-as",
+          "label": "Bring it in as",
+          "value": "cases_per_100000",
+          "dialog": "Relate a column from another table"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Relate a column from another table"
+        },
+        {
           "add": "chart_output",
           "as": "scatter"
         },
         {
           "connect": {
-            "from": "beside",
+            "from": "withRate",
             "to": "scatter",
             "port": "records"
           }
@@ -3895,6 +4357,12 @@
           "dialog": "Chart"
         },
         {
+          "choose": "chart-points-shadeBy",
+          "label": "Shade by a number",
+          "value": "cases_per_100000",
+          "dialog": "Chart"
+        },
+        {
           "choose": "chart-points-pickBy",
           "label": "Pick out",
           "value": "municipio",
@@ -3903,7 +4371,7 @@
         {
           "fill": "chart-title",
           "label": "Chart title",
-          "value": "Mean surface height against median daytime ground temperature, 92 municipalities, 2024",
+          "value": "Height against median daytime ground temperature, shaded by dengue cases per 100,000, 2024",
           "dialog": "Chart"
         },
         {
