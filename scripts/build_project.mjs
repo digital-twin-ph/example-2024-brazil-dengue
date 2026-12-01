@@ -53,10 +53,13 @@ edge(lst, joinMedian.id, map2.id, 'polygons');
 const probe = structuredClone(lst); syncProjectManifest(probe, true);
 const firstRun = await executeWorkflow(probe, async () => readiness([area.id]));
 const table = firstRun.tables[sample.id];
-const charts = [['dots', 'Every value through 2024'], ['strip', 'The range of each municipality'], ['heatmap', 'Each municipality, period by period'],
-  ['xy', 'Terra against Aqua']];
-charts.forEach(([form, label], i) => {
-  const c = add(lst, 'chart_output', 940 + 300 * i, 700, {label, figure: form, renderer: 'vega-lite', points: suggestedSettings(table, form)});
+const charts = [
+  ['dots', 'Every value through 2024', 'Daytime ground temperature in the 92 municipalities, every 8-day value of 2024'],
+  ['strip', 'The range of each municipality', 'The range of each municipality\'s daytime ground temperature, 2024'],
+  ['heatmap', 'Each municipality, period by period', 'Daytime ground temperature by municipality and 8-day period, 2024'],
+  ['xy', 'Terra against Aqua', 'Terra against Aqua: each municipality and 8-day period of 2024 read by both']];
+charts.forEach(([form, label, chartTitle], i) => {
+  const c = add(lst, 'chart_output', 940 + 300 * i, 700, {label, chartTitle, figure: form, renderer: 'vega-lite', points: suggestedSettings(table, form)});
   edge(lst, sample.id, c.id, 'records');
 });
 
@@ -79,7 +82,8 @@ edge(elevation, area.id, heights.id, 'area'); edge(elevation, dem.id, heights.id
 const relate = add(elevation, 'relate_table', 1540, 260, {label: 'Height beside median ground temperature', on: 'municipio', bring: 'elevation_m'});
 edge(elevation, median.id, relate.id, 'records'); edge(elevation, heights.id, relate.id, 'related');
 const scatter = add(elevation, 'chart_output', 1840, 260, {label: 'Height against median ground temperature', figure: 'xy', renderer: 'vega-lite',
-  points: {x: 'elevation_m', pickBy: 'municipio'}, xAxisTitle: 'Mean surface height, m (Copernicus DEM)'});
+  points: {x: 'elevation_m', pickBy: 'municipio'}, xAxisTitle: 'Mean surface height, m (Copernicus DEM)',
+  chartTitle: 'Mean surface height against median daytime ground temperature, 92 municipalities, 2024'});
 edge(elevation, relate.id, scatter.id, 'records');
 bundle.workflows.push({key: elevation.workflowKey, document: elevation});
 bundle.project.workflows.push(elevation.workflowKey);
