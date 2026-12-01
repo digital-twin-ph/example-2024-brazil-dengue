@@ -1758,6 +1758,14 @@
           "dialog": "Search a satellite catalog"
         },
         {
+          "tick": "cat-platforms",
+          "label": "Satellites",
+          "values": [
+            "terra"
+          ],
+          "dialog": "Search a satellite catalog"
+        },
+        {
           "click": "#cat-close",
           "label": "Done",
           "dialog": "Search a satellite catalog"
@@ -2629,7 +2637,7 @@
           "dialog": "Choose your study area"
         },
         {
-          "note": "MODIS land surface temperature, every 8-day period from 2010 to 2025: about 2,900 files from both satellites."
+          "note": "MODIS land surface temperature, every 8-day period from 2010 to 2025: about 1,450 files from Terra, the satellite this workflow uses."
         },
         {
           "add": "find_satellite_products",
@@ -2710,6 +2718,14 @@
         {
           "see": "the files found, listed under Coverage once the catalog answers; a search of a year can take a minute",
           "appears": "#cat-coverage .satellite-items",
+          "dialog": "Search a satellite catalog"
+        },
+        {
+          "tick": "cat-platforms",
+          "label": "Satellites",
+          "values": [
+            "terra"
+          ],
           "dialog": "Search a satellite catalog"
         },
         {
@@ -3551,6 +3567,14 @@
         {
           "see": "the files found, listed under Coverage once the catalog answers; a search of a year can take a minute",
           "appears": "#cat-coverage .satellite-items",
+          "dialog": "Search a satellite catalog"
+        },
+        {
+          "tick": "cat-platforms",
+          "label": "Satellites",
+          "values": [
+            "terra"
+          ],
           "dialog": "Search a satellite catalog"
         },
         {
