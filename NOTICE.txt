@@ -33,5 +33,22 @@ Satellite: MODIS Land Surface Temperature/Emissivity 8-Day L3 Global 1km SIN Gri
           restriction (CC0 unless marked):
           https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance
 
+Elevation: Copernicus DEM GLO-90 (Copernicus WorldDEM-90), doi:10.5270/ESA-c5d3d65.
+          Read when the workflow runs, from Microsoft Planetary Computer; this
+          repository holds none of it. Each municipality's mean height is
+          produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and
+          © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS
+          by the European Union and ESA; all rights reserved.
+          The organisations in charge of the Copernicus programme by law or by
+          delegation do not incur any liability for any use of the Copernicus
+          WorldDEM-90.
+          Licence for the use of the Copernicus WorldDEM-90, full, free and open:
+          https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM
+
+Orbits:   Terra's and Aqua's orbits in the project's notes are from the CEOS
+          Missions, Instruments and Measurements database
+          (https://database.eohandbook.com), CC BY 4.0, in the snapshot of
+          2026-11-03 kept by JLT's JupyterLite EO Satellite Guide, commit 684833c.
+
 The authors and their institutions are not associated with this example and
 have not endorsed it.

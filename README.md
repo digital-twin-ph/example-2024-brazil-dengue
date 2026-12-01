@@ -79,7 +79,7 @@ Data from Sánchez-Marqués R, Sánchez JS, DATASET_MULTIMODAL_V8, Zenodo 2026, 
 counts from InfoDengue. Boundaries from geoBoundaries (Runfola et al. 2020), from IBGE, CC BY 3.0 IGO. Land surface temperature from
 MODIS MOD11A2 and MYD11A2 v061 (Wan, Hook and Hulley 2021, doi:10.5067/MODIS/MOD11A2.061 and
 doi:10.5067/MODIS/MYD11A2.061), NASA LP DAAC, read from Microsoft Planetary Computer; open without restriction. Surface
-height from Copernicus DEM GLO-90, read from Microsoft Planetary Computer (OpenTopography's dataset page names it
-doi:10.5069/G9028PQB); its licence was not read from its producer. Terra's and Aqua's orbits from the CEOS Missions,
+height from Copernicus DEM GLO-90, doi:10.5270/ESA-c5d3d65, read from Microsoft Planetary Computer, under the Licence for
+the use of the Copernicus WorldDEM-90, full, free and open; its notice is in `NOTICE.txt`. Terra's and Aqua's orbits from the CEOS Missions,
 Instruments and Measurements database (CC BY 4.0), in the snapshot kept by JLT's EO Satellite Guide. See
 `NOTICE.txt`.

@@ -1109,6 +1109,389 @@
         {
           "see": "one row per municipality per 8-day period per satellite: the mean of the cells that passed, how many cells it rests on, how many days were clear, and the gap where there is no value",
           "check": "municipio"
+        },
+        {
+          "note": "Two maps, from Terra alone: Terra and Aqua are two measurements, mid-morning and early afternoon, and are not mixed. First keep Terra's rows, then each municipality's median over the year, with the periods that had no value left out and said."
+        },
+        {
+          "add": "select_rows",
+          "as": "terra"
+        },
+        {
+          "connect": {
+            "from": "sample",
+            "to": "terra",
+            "port": "records"
+          }
+        },
+        {
+          "select": "terra"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Select rows by value"
+        },
+        {
+          "choose": "select-key",
+          "label": "Key column to choose by",
+          "value": "platform"
+        },
+        {
+          "fill": "select-values",
+          "label": "Values to keep, one per line",
+          "value": "terra"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Select rows by value"
+        },
+        {
+          "add": "group_table",
+          "as": "median"
+        },
+        {
+          "connect": {
+            "from": "terra",
+            "to": "median",
+            "port": "records"
+          }
+        },
+        {
+          "select": "median"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Total within groups"
+        },
+        {
+          "tick": "group-keep",
+          "label": "Key columns to keep",
+          "values": [
+            "municipio"
+          ],
+          "dialog": "Total within groups"
+        },
+        {
+          "choose": "group-aggregate",
+          "label": "Aggregate",
+          "value": "median",
+          "shown": "Median",
+          "dialog": "Total within groups"
+        },
+        {
+          "click": "label:has(> #group-exclude-missing)",
+          "label": "Total what is present, excluding empty cells",
+          "dialog": "Total within groups"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Total within groups"
+        },
+        {
+          "run": true
+        },
+        {
+          "note": "The ground through the year: each municipality carries a value for every 8-day period, so the map plays period by period."
+        },
+        {
+          "add": "join_table_to_area",
+          "as": "frames"
+        },
+        {
+          "connect": {
+            "from": "terra",
+            "to": "frames",
+            "port": "records"
+          }
+        },
+        {
+          "connect": {
+            "from": "state",
+            "to": "frames",
+            "port": "area"
+          }
+        },
+        {
+          "select": "frames"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Join a table to the study area"
+        },
+        {
+          "choose": "join-key",
+          "label": "Column naming each part",
+          "value": "municipio",
+          "dialog": "Join a table to the study area"
+        },
+        {
+          "choose": "join-frames",
+          "label": "Frames from (optional)",
+          "value": "period_start",
+          "dialog": "Join a table to the study area"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Join a table to the study area"
+        },
+        {
+          "add": "map_output",
+          "as": "throughYear"
+        },
+        {
+          "connect": {
+            "from": "frames",
+            "to": "throughYear",
+            "port": "polygons"
+          }
+        },
+        {
+          "select": "throughYear"
+        },
+        {
+          "fill": "map-label",
+          "label": "Results tab name",
+          "value": "Ground temperature through 2024, Terra"
+        },
+        {
+          "add": "join_table_to_area",
+          "as": "onMap"
+        },
+        {
+          "connect": {
+            "from": "median",
+            "to": "onMap",
+            "port": "records"
+          }
+        },
+        {
+          "connect": {
+            "from": "state",
+            "to": "onMap",
+            "port": "area"
+          }
+        },
+        {
+          "select": "onMap"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Join a table to the study area"
+        },
+        {
+          "choose": "join-key",
+          "label": "Column naming each part",
+          "value": "municipio",
+          "dialog": "Join a table to the study area"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Join a table to the study area"
+        },
+        {
+          "add": "map_output",
+          "as": "medianMap"
+        },
+        {
+          "connect": {
+            "from": "onMap",
+            "to": "medianMap",
+            "port": "polygons"
+          }
+        },
+        {
+          "select": "medianMap"
+        },
+        {
+          "fill": "map-label",
+          "label": "Results tab name",
+          "value": "Median ground temperature, Terra, 2024"
+        },
+        {
+          "note": "Four charts of every row of the table, nothing added up. Each fills its columns from the table when chosen; a municipality can be picked out in each, from a list under the chart or by clicking a mark."
+        },
+        {
+          "add": "chart_output",
+          "as": "dots"
+        },
+        {
+          "connect": {
+            "from": "sample",
+            "to": "dots",
+            "port": "records"
+          }
+        },
+        {
+          "select": "dots"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Chart"
+        },
+        {
+          "choose": "chart-figure",
+          "label": "Draw",
+          "value": "dots",
+          "shown": "How spread out are the values at each date? Every value through time",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-title",
+          "label": "Chart title",
+          "value": "Daytime ground temperature in the 92 municipalities, every 8-day value of 2024",
+          "dialog": "Chart"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-label",
+          "label": "Results tab name",
+          "value": "Every value through 2024"
+        },
+        {
+          "add": "chart_output",
+          "as": "strip"
+        },
+        {
+          "connect": {
+            "from": "sample",
+            "to": "strip",
+            "port": "records"
+          }
+        },
+        {
+          "select": "strip"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Chart"
+        },
+        {
+          "choose": "chart-figure",
+          "label": "Draw",
+          "value": "strip",
+          "shown": "How far does each one range? Range of each",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-title",
+          "label": "Chart title",
+          "value": "The range of each municipality's daytime ground temperature, 2024",
+          "dialog": "Chart"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-label",
+          "label": "Results tab name",
+          "value": "The range of each municipality"
+        },
+        {
+          "add": "chart_output",
+          "as": "heat"
+        },
+        {
+          "connect": {
+            "from": "sample",
+            "to": "heat",
+            "port": "records"
+          }
+        },
+        {
+          "select": "heat"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Chart"
+        },
+        {
+          "choose": "chart-figure",
+          "label": "Draw",
+          "value": "heatmap",
+          "shown": "When, and which ones? Heat map",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-title",
+          "label": "Chart title",
+          "value": "Daytime ground temperature by municipality and 8-day period, 2024",
+          "dialog": "Chart"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-label",
+          "label": "Results tab name",
+          "value": "Each municipality, period by period"
+        },
+        {
+          "add": "chart_output",
+          "as": "pairs"
+        },
+        {
+          "connect": {
+            "from": "sample",
+            "to": "pairs",
+            "port": "records"
+          }
+        },
+        {
+          "select": "pairs"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Chart"
+        },
+        {
+          "choose": "chart-figure",
+          "label": "Draw",
+          "value": "xy",
+          "shown": "Do two numbers go together? Two numbers against each other",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-title",
+          "label": "Chart title",
+          "value": "Terra against Aqua: each municipality and 8-day period of 2024 read by both",
+          "dialog": "Chart"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-label",
+          "label": "Results tab name",
+          "value": "Terra against Aqua"
+        },
+        {
+          "run": true
+        },
+        {
+          "see": "the 92 municipalities shaded by their median daytime ground temperature in 2024, Terra",
+          "check": "Median ground temperature"
         }
       ]
     },
@@ -3030,6 +3413,521 @@
         {
           "see": "seven models over sixteen years, weeks compared within a municipality, month and year, and the lag-response plot with its two leads",
           "check": "2010–2025: rate ratio per °C at each lag"
+        }
+      ]
+    },
+    {
+      "name": "Is the ground cooler where the land is higher?",
+      "steps": [
+        {
+          "click": "#add-workflow",
+          "label": "Add workflow"
+        },
+        {
+          "fill": "workflow-name-edit",
+          "view": "project",
+          "label": "This workflow’s name — the question it answers",
+          "value": "Is the ground cooler where the land is higher?"
+        },
+        {
+          "note": "The 92 municipalities: the study area the incidence workflow already picked, taken from this project rather than picked again."
+        },
+        {
+          "add": "study_area",
+          "as": "state"
+        },
+        {
+          "select": "state"
+        },
+        {
+          "click": "#edit-study-area",
+          "label": "Select area on map",
+          "opens": "Choose your study area"
+        },
+        {
+          "click": "#area-project-source summary",
+          "label": "Use a study area from this project",
+          "dialog": "Choose your study area"
+        },
+        {
+          "choose": "area-project-pick",
+          "label": "Study area",
+          "value": "0",
+          "shown": "Where was incidence highest?",
+          "dialog": "Choose your study area"
+        },
+        {
+          "click": "#area-project-use",
+          "label": "Use this study area",
+          "dialog": "Choose your study area"
+        },
+        {
+          "click": "#area-apply",
+          "label": "Apply study area",
+          "dialog": "Choose your study area"
+        },
+        {
+          "note": "The satellite: MODIS land surface temperature, 8-day composites at 1 km, on Planetary Computer with no account. It is the temperature of the ground's surface where the sky was clear, not the air's."
+        },
+        {
+          "add": "find_satellite_products",
+          "as": "product"
+        },
+        {
+          "select": "product"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Find satellite products"
+        },
+        {
+          "fill": "sat-question",
+          "label": "Research topic or measurement",
+          "value": "land surface temperature",
+          "dialog": "Find satellite products"
+        },
+        {
+          "click": "#sat-find",
+          "label": "Find data pathways",
+          "dialog": "Find satellite products"
+        },
+        {
+          "click": "[data-sat-choose=\"pc-modis-lst-8day\"]",
+          "label": "Choose this product",
+          "dialog": "Find satellite products"
+        },
+        {
+          "click": "#sat-close",
+          "label": "Done",
+          "dialog": "Find satellite products"
+        },
+        {
+          "note": "The files: every 8-day period of 2024 over the state, from both MODIS satellites. The search takes the state's extent from the study area."
+        },
+        {
+          "add": "search_satellite_catalog",
+          "as": "search"
+        },
+        {
+          "connect": {
+            "from": "product",
+            "to": "search",
+            "port": "product"
+          }
+        },
+        {
+          "connect": {
+            "from": "state",
+            "to": "search",
+            "port": "area"
+          }
+        },
+        {
+          "select": "search"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Search a satellite catalog"
+        },
+        {
+          "fill": "cat-from",
+          "label": "From",
+          "value": "2024-01-01",
+          "dialog": "Search a satellite catalog"
+        },
+        {
+          "fill": "cat-until",
+          "label": "Until",
+          "value": "2024-12-31",
+          "dialog": "Search a satellite catalog"
+        },
+        {
+          "click": "#cat-search",
+          "label": "Search",
+          "dialog": "Search a satellite catalog"
+        },
+        {
+          "see": "the files found, listed under Coverage once the catalog answers; a search of a year can take a minute",
+          "appears": "#cat-coverage .satellite-items",
+          "dialog": "Search a satellite catalog"
+        },
+        {
+          "click": "#cat-close",
+          "label": "Done",
+          "dialog": "Search a satellite catalog"
+        },
+        {
+          "note": "Read over each municipality: the cells whose centre is in it, of those that passed the quality rule. Name the place column municipio, as the case table does, so the two can be related."
+        },
+        {
+          "add": "sample_raster",
+          "as": "sample"
+        },
+        {
+          "connect": {
+            "from": "state",
+            "to": "sample",
+            "port": "area"
+          }
+        },
+        {
+          "connect": {
+            "from": "search",
+            "to": "sample",
+            "port": "files"
+          }
+        },
+        {
+          "select": "sample"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Sample a raster at points or over areas"
+        },
+        {
+          "fill": "satellite-place-column",
+          "label": "Name of the place column",
+          "value": "municipio"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Sample a raster at points or over areas"
+        },
+        {
+          "add": "table_output",
+          "as": "shown"
+        },
+        {
+          "connect": {
+            "from": "sample",
+            "to": "shown",
+            "port": "table"
+          }
+        },
+        {
+          "select": "shown"
+        },
+        {
+          "fill": "table-label",
+          "label": "Results tab name",
+          "value": "Land surface temperature by municipality, 8-day, 2024"
+        },
+        {
+          "add": "select_rows",
+          "as": "terra"
+        },
+        {
+          "connect": {
+            "from": "sample",
+            "to": "terra",
+            "port": "records"
+          }
+        },
+        {
+          "select": "terra"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Select rows by value"
+        },
+        {
+          "choose": "select-key",
+          "label": "Key column to choose by",
+          "value": "platform"
+        },
+        {
+          "fill": "select-values",
+          "label": "Values to keep, one per line",
+          "value": "terra"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Select rows by value"
+        },
+        {
+          "add": "group_table",
+          "as": "median"
+        },
+        {
+          "connect": {
+            "from": "terra",
+            "to": "median",
+            "port": "records"
+          }
+        },
+        {
+          "select": "median"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Total within groups"
+        },
+        {
+          "tick": "group-keep",
+          "label": "Key columns to keep",
+          "values": [
+            "municipio"
+          ],
+          "dialog": "Total within groups"
+        },
+        {
+          "choose": "group-aggregate",
+          "label": "Aggregate",
+          "value": "median",
+          "shown": "Median",
+          "dialog": "Total within groups"
+        },
+        {
+          "click": "label:has(> #group-exclude-missing)",
+          "label": "Total what is present, excluding empty cells",
+          "dialog": "Total within groups"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Total within groups"
+        },
+        {
+          "run": true
+        },
+        {
+          "note": "The height of the land: Copernicus DEM at 90 m, on Planetary Computer with no account. It is a surface model, roofs and treetops included, above the EGM2008 geoid. It is one surface, not a series, so it is searched with no dates."
+        },
+        {
+          "add": "find_satellite_products",
+          "as": "elevation"
+        },
+        {
+          "select": "elevation"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Find satellite products"
+        },
+        {
+          "fill": "sat-question",
+          "label": "Research topic or measurement",
+          "value": "elevation",
+          "dialog": "Find satellite products"
+        },
+        {
+          "click": "#sat-find",
+          "label": "Find data pathways",
+          "dialog": "Find satellite products"
+        },
+        {
+          "click": "[data-sat-choose=\"pc-cop-dem-glo-90\"]",
+          "label": "Choose this product",
+          "dialog": "Find satellite products"
+        },
+        {
+          "click": "#sat-close",
+          "label": "Done",
+          "dialog": "Find satellite products"
+        },
+        {
+          "add": "search_satellite_catalog",
+          "as": "dem"
+        },
+        {
+          "connect": {
+            "from": "elevation",
+            "to": "dem",
+            "port": "product"
+          }
+        },
+        {
+          "connect": {
+            "from": "state",
+            "to": "dem",
+            "port": "area"
+          }
+        },
+        {
+          "select": "dem"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Search a satellite catalog"
+        },
+        {
+          "click": "#cat-search",
+          "label": "Search",
+          "dialog": "Search a satellite catalog"
+        },
+        {
+          "see": "the files found, one for each 1° square over the state",
+          "appears": "#cat-coverage .satellite-items",
+          "dialog": "Search a satellite catalog"
+        },
+        {
+          "click": "#cat-close",
+          "label": "Done",
+          "dialog": "Search a satellite catalog"
+        },
+        {
+          "add": "sample_raster",
+          "as": "heights"
+        },
+        {
+          "connect": {
+            "from": "state",
+            "to": "heights",
+            "port": "area"
+          }
+        },
+        {
+          "connect": {
+            "from": "dem",
+            "to": "heights",
+            "port": "files"
+          }
+        },
+        {
+          "select": "heights"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Sample a raster at points or over areas"
+        },
+        {
+          "fill": "satellite-place-column",
+          "label": "Name of the place column",
+          "value": "municipio"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Sample a raster at points or over areas"
+        },
+        {
+          "run": true
+        },
+        {
+          "note": "Each municipality's mean height beside its median ground temperature."
+        },
+        {
+          "add": "relate_table",
+          "as": "beside"
+        },
+        {
+          "connect": {
+            "from": "median",
+            "to": "beside",
+            "port": "records"
+          }
+        },
+        {
+          "connect": {
+            "from": "heights",
+            "to": "beside",
+            "port": "related"
+          }
+        },
+        {
+          "select": "beside"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Relate a column from another table"
+        },
+        {
+          "choose": "relate-on",
+          "label": "Matched on, in the first table",
+          "value": "municipio",
+          "dialog": "Relate a column from another table"
+        },
+        {
+          "choose": "relate-bring",
+          "label": "Bring across",
+          "value": "elevation_m",
+          "dialog": "Relate a column from another table"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Relate a column from another table"
+        },
+        {
+          "add": "chart_output",
+          "as": "scatter"
+        },
+        {
+          "connect": {
+            "from": "beside",
+            "to": "scatter",
+            "port": "records"
+          }
+        },
+        {
+          "run": true
+        },
+        {
+          "select": "scatter"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Chart"
+        },
+        {
+          "choose": "chart-figure",
+          "label": "Draw",
+          "value": "xy",
+          "shown": "Do two numbers go together? Two numbers against each other",
+          "dialog": "Chart"
+        },
+        {
+          "choose": "chart-points-x",
+          "label": "Numbers across",
+          "value": "elevation_m",
+          "dialog": "Chart"
+        },
+        {
+          "choose": "chart-points-pickBy",
+          "label": "Pick out",
+          "value": "municipio",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-title",
+          "label": "Chart title",
+          "value": "Mean surface height against median daytime ground temperature, 92 municipalities, 2024",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-x-axis",
+          "label": "Horizontal axis label",
+          "value": "Mean surface height, m (Copernicus DEM)",
+          "dialog": "Chart"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Chart"
+        },
+        {
+          "fill": "chart-label",
+          "label": "Results tab name",
+          "value": "Height against median ground temperature"
+        },
+        {
+          "run": true
+        },
+        {
+          "see": "one dot for each municipality: its mean height across, its median ground temperature up",
+          "check": "Mean surface height"
         }
       ]
     }
