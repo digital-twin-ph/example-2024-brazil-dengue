@@ -705,8 +705,8 @@
           "select": "state"
         },
         {
-          "click": "#edit-study-area",
-          "label": "Select area on map",
+          "click": "#configure-step",
+          "label": "Configure…",
           "opens": "Choose your study area"
         },
         {
@@ -927,8 +927,8 @@
           "select": "state"
         },
         {
-          "click": "#edit-study-area",
-          "label": "Select area on map",
+          "click": "#configure-step",
+          "label": "Configure…",
           "opens": "Choose your study area"
         },
         {
@@ -1644,8 +1644,8 @@
           "select": "state"
         },
         {
-          "click": "#edit-study-area",
-          "label": "Select area on map",
+          "click": "#configure-step",
+          "label": "Configure…",
           "opens": "Choose your study area"
         },
         {
@@ -2610,8 +2610,8 @@
           "select": "state16"
         },
         {
-          "click": "#edit-study-area",
-          "label": "Select area on map",
+          "click": "#configure-step",
+          "label": "Configure…",
           "opens": "Choose your study area"
         },
         {
@@ -3456,8 +3456,8 @@
           "select": "state"
         },
         {
-          "click": "#edit-study-area",
-          "label": "Select area on map",
+          "click": "#configure-step",
+          "label": "Configure…",
           "opens": "Choose your study area"
         },
         {
