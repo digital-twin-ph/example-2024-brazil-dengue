@@ -80,7 +80,7 @@
         },
         {
           "click": "#table-keys-choose",
-          "label": "Choose key columns…",
+          "label": "Include these columns…",
           "dialog": "Tabular data",
           "opens": "Key columns"
         },
@@ -336,7 +336,7 @@
         },
         {
           "click": "#table-keys-choose",
-          "label": "Choose key columns…",
+          "label": "Include these columns…",
           "dialog": "Tabular data",
           "opens": "Key columns"
         },
@@ -1554,7 +1554,7 @@
         },
         {
           "click": "#table-keys-choose",
-          "label": "Choose key columns…",
+          "label": "Include these columns…",
           "dialog": "Tabular data",
           "opens": "Key columns"
         },
@@ -2319,7 +2319,7 @@
         },
         {
           "click": "#table-keys-choose",
-          "label": "Choose key columns…",
+          "label": "Include these columns…",
           "dialog": "Tabular data",
           "opens": "Key columns"
         },
@@ -2482,7 +2482,7 @@
         },
         {
           "click": "#table-keys-choose",
-          "label": "Choose key columns…",
+          "label": "Include these columns…",
           "dialog": "Tabular data",
           "opens": "Key columns"
         },
@@ -3926,7 +3926,7 @@
         },
         {
           "click": "#table-keys-choose",
-          "label": "Choose key columns…",
+          "label": "Include these columns…",
           "dialog": "Tabular data",
           "opens": "Key columns"
         },
