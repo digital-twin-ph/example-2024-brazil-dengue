@@ -859,7 +859,7 @@
           "select": "joined"
         },
         {
-          "note": "Rate names each row by its group, here the municipality, in a column called group: match on that."
+          "note": "Rate names each row by the column it grouped by, here municipio: match on that."
         },
         {
           "click": "#configure-step",
@@ -869,7 +869,7 @@
         {
           "choose": "join-key",
           "label": "Column naming each part",
-          "value": "group",
+          "value": "municipio",
           "dialog": "Join a table to the study area"
         },
         {
@@ -4325,7 +4325,7 @@
         {
           "choose": "relate-right-on",
           "label": "The same, in the second table",
-          "value": "group",
+          "value": "municipio",
           "dialog": "Relate a column from another table"
         },
         {
