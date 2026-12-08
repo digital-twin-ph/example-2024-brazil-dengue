@@ -241,7 +241,7 @@
         },
         {
           "fill": "chart-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "The 2024 epidemic curve"
         },
         {
@@ -891,7 +891,7 @@
         },
         {
           "fill": "map-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "Dengue incidence by municipality, 2024"
         },
         {
@@ -1100,7 +1100,7 @@
         },
         {
           "fill": "table-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "Land surface temperature by municipality, 8-day, 2024"
         },
         {
@@ -1256,7 +1256,7 @@
         },
         {
           "fill": "map-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "Ground temperature through 2024, Terra"
         },
         {
@@ -1312,7 +1312,7 @@
         },
         {
           "fill": "map-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "Median ground temperature, Terra, 2024"
         },
         {
@@ -1357,7 +1357,7 @@
         },
         {
           "fill": "chart-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "Every value through 2024"
         },
         {
@@ -1399,7 +1399,7 @@
         },
         {
           "fill": "chart-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "The range of each municipality"
         },
         {
@@ -1441,7 +1441,7 @@
         },
         {
           "fill": "chart-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "Each municipality, period by period"
         },
         {
@@ -1483,7 +1483,7 @@
         },
         {
           "fill": "chart-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "Terra against Aqua"
         },
         {
@@ -1862,7 +1862,7 @@
         },
         {
           "fill": "table-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "Terra daytime land surface temperature by municipality, 2024"
         },
         {
@@ -1881,7 +1881,7 @@
         },
         {
           "fill": "table-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "Weekly cases by municipality, 2024"
         },
         {
@@ -2141,7 +2141,7 @@
         },
         {
           "fill": "table-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "Every model's estimates, by shift"
         },
         {
@@ -2214,7 +2214,7 @@
         },
         {
           "fill": "chart-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "Rate ratio per °C at each lag"
         },
         {
@@ -2819,7 +2819,7 @@
         },
         {
           "fill": "table-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "Weekly rainfall by municipality, 2010–2025 (dataset's CHIRPS column)"
         },
         {
@@ -2838,7 +2838,7 @@
         },
         {
           "fill": "table-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "Weekly cases by municipality, 2010–2025"
         },
         {
@@ -2857,7 +2857,7 @@
         },
         {
           "fill": "table-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "Terra daytime land surface temperature by municipality, 2010–2025"
         },
         {
@@ -3320,7 +3320,7 @@
         },
         {
           "fill": "table-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "2010–2025: every model's estimates, by shift"
         },
         {
@@ -3390,7 +3390,7 @@
         },
         {
           "fill": "chart-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "2010–2025: rate ratio per °C at each lag"
         },
         {
@@ -3637,7 +3637,7 @@
         },
         {
           "fill": "table-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "Land surface temperature by municipality, 8-day, 2024"
         },
         {
@@ -4411,7 +4411,7 @@
         },
         {
           "fill": "chart-label",
-          "label": "Results tab name",
+          "label": "Label",
           "value": "Height against median ground temperature"
         },
         {
