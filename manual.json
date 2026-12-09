@@ -4422,6 +4422,772 @@
           "check": "Mean surface height"
         }
       ]
+    },
+    {
+      "name": "Is the ground hotter than its height explains, in clusters?",
+      "steps": [
+        {
+          "click": "#add-workflow",
+          "label": "Add workflow"
+        },
+        {
+          "fill": "workflow-name-edit",
+          "view": "project",
+          "label": "This workflow’s name — the question it answers",
+          "value": "Is the ground hotter than its height explains, in clusters?"
+        },
+        {
+          "note": "The 92 municipalities: the study area the incidence workflow already picked, taken from this project rather than picked again."
+        },
+        {
+          "add": "study_area",
+          "as": "state"
+        },
+        {
+          "select": "state"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Choose your study area"
+        },
+        {
+          "click": "#area-project-source summary",
+          "label": "Use a study area from this project",
+          "dialog": "Choose your study area"
+        },
+        {
+          "choose": "area-project-pick",
+          "label": "Study area",
+          "value": "0",
+          "shown": "Where was incidence highest?",
+          "dialog": "Choose your study area"
+        },
+        {
+          "click": "#area-project-use",
+          "label": "Use this study area",
+          "dialog": "Choose your study area"
+        },
+        {
+          "click": "#area-apply",
+          "label": "Apply study area",
+          "dialog": "Choose your study area"
+        },
+        {
+          "note": "The satellite: MODIS land surface temperature, 8-day composites at 1 km, on Planetary Computer with no account. It is the temperature of the ground's surface where the sky was clear, not the air's."
+        },
+        {
+          "add": "find_satellite_products",
+          "as": "product"
+        },
+        {
+          "select": "product"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Find satellite products"
+        },
+        {
+          "fill": "sat-question",
+          "label": "Research topic or measurement",
+          "value": "land surface temperature",
+          "dialog": "Find satellite products"
+        },
+        {
+          "click": "#sat-find",
+          "label": "Find data pathways",
+          "dialog": "Find satellite products"
+        },
+        {
+          "click": "[data-sat-choose=\"pc-modis-lst-8day\"]",
+          "label": "Choose this product",
+          "dialog": "Find satellite products"
+        },
+        {
+          "click": "#sat-close",
+          "label": "Done",
+          "dialog": "Find satellite products"
+        },
+        {
+          "note": "The files: every 8-day period of 2024 over the state, from both MODIS satellites. The search takes the state's extent from the study area."
+        },
+        {
+          "add": "search_satellite_catalog",
+          "as": "search"
+        },
+        {
+          "connect": {
+            "from": "product",
+            "to": "search",
+            "port": "product"
+          }
+        },
+        {
+          "connect": {
+            "from": "state",
+            "to": "search",
+            "port": "area"
+          }
+        },
+        {
+          "select": "search"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Search a satellite catalog"
+        },
+        {
+          "fill": "cat-from",
+          "label": "From",
+          "value": "2024-01-01",
+          "dialog": "Search a satellite catalog"
+        },
+        {
+          "fill": "cat-until",
+          "label": "Until",
+          "value": "2024-12-31",
+          "dialog": "Search a satellite catalog"
+        },
+        {
+          "click": "#cat-search",
+          "label": "Search",
+          "dialog": "Search a satellite catalog"
+        },
+        {
+          "see": "the files found, listed under Coverage once the catalog answers; a search of a year can take a minute",
+          "appears": "#cat-coverage .satellite-items",
+          "dialog": "Search a satellite catalog"
+        },
+        {
+          "tick": "cat-platforms",
+          "label": "Satellites",
+          "values": [
+            "terra"
+          ],
+          "dialog": "Search a satellite catalog"
+        },
+        {
+          "click": "#cat-close",
+          "label": "Done",
+          "dialog": "Search a satellite catalog"
+        },
+        {
+          "note": "Read over each municipality: the cells whose centre is in it, of those that passed the quality rule. Name the place column municipio, as the case table does, so the two can be related."
+        },
+        {
+          "add": "sample_raster",
+          "as": "sample"
+        },
+        {
+          "connect": {
+            "from": "state",
+            "to": "sample",
+            "port": "area"
+          }
+        },
+        {
+          "connect": {
+            "from": "search",
+            "to": "sample",
+            "port": "files"
+          }
+        },
+        {
+          "select": "sample"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Sample a raster at points or over areas"
+        },
+        {
+          "fill": "satellite-place-column",
+          "label": "Name of the place column",
+          "value": "municipio"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Sample a raster at points or over areas"
+        },
+        {
+          "add": "table_output",
+          "as": "shown"
+        },
+        {
+          "connect": {
+            "from": "sample",
+            "to": "shown",
+            "port": "table"
+          }
+        },
+        {
+          "select": "shown"
+        },
+        {
+          "fill": "table-label",
+          "label": "Label",
+          "value": "Land surface temperature by municipality, 8-day, 2024"
+        },
+        {
+          "add": "select_rows",
+          "as": "terra"
+        },
+        {
+          "connect": {
+            "from": "sample",
+            "to": "terra",
+            "port": "records"
+          }
+        },
+        {
+          "select": "terra"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Select rows by value"
+        },
+        {
+          "choose": "select-key",
+          "label": "Key column to choose by",
+          "value": "platform"
+        },
+        {
+          "fill": "select-values",
+          "label": "Values to keep, one per line",
+          "value": "terra"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Select rows by value"
+        },
+        {
+          "add": "group_table",
+          "as": "median"
+        },
+        {
+          "connect": {
+            "from": "terra",
+            "to": "median",
+            "port": "records"
+          }
+        },
+        {
+          "select": "median"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Total within groups"
+        },
+        {
+          "tick": "group-keep",
+          "label": "Key columns to keep",
+          "values": [
+            "municipio"
+          ],
+          "dialog": "Total within groups"
+        },
+        {
+          "choose": "group-aggregate",
+          "label": "Aggregate",
+          "value": "median",
+          "shown": "Median",
+          "dialog": "Total within groups"
+        },
+        {
+          "click": "label:has(> #group-exclude-missing)",
+          "label": "Total what is present, excluding empty cells",
+          "dialog": "Total within groups"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Total within groups"
+        },
+        {
+          "run": true
+        },
+        {
+          "note": "The height of the land: Copernicus DEM at 90 m, on Planetary Computer with no account. It is a surface model, roofs and treetops included, above the EGM2008 geoid. It is one surface, not a series, so it is searched with no dates."
+        },
+        {
+          "add": "find_satellite_products",
+          "as": "elevation"
+        },
+        {
+          "select": "elevation"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Find satellite products"
+        },
+        {
+          "fill": "sat-question",
+          "label": "Research topic or measurement",
+          "value": "elevation",
+          "dialog": "Find satellite products"
+        },
+        {
+          "click": "#sat-find",
+          "label": "Find data pathways",
+          "dialog": "Find satellite products"
+        },
+        {
+          "click": "[data-sat-choose=\"pc-cop-dem-glo-90\"]",
+          "label": "Choose this product",
+          "dialog": "Find satellite products"
+        },
+        {
+          "click": "#sat-close",
+          "label": "Done",
+          "dialog": "Find satellite products"
+        },
+        {
+          "add": "search_satellite_catalog",
+          "as": "dem"
+        },
+        {
+          "connect": {
+            "from": "elevation",
+            "to": "dem",
+            "port": "product"
+          }
+        },
+        {
+          "connect": {
+            "from": "state",
+            "to": "dem",
+            "port": "area"
+          }
+        },
+        {
+          "select": "dem"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Search a satellite catalog"
+        },
+        {
+          "click": "#cat-search",
+          "label": "Search",
+          "dialog": "Search a satellite catalog"
+        },
+        {
+          "see": "the files found, one for each 1° square over the state",
+          "appears": "#cat-coverage .satellite-items",
+          "dialog": "Search a satellite catalog"
+        },
+        {
+          "click": "#cat-close",
+          "label": "Done",
+          "dialog": "Search a satellite catalog"
+        },
+        {
+          "add": "sample_raster",
+          "as": "heights"
+        },
+        {
+          "connect": {
+            "from": "state",
+            "to": "heights",
+            "port": "area"
+          }
+        },
+        {
+          "connect": {
+            "from": "dem",
+            "to": "heights",
+            "port": "files"
+          }
+        },
+        {
+          "select": "heights"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Sample a raster at points or over areas"
+        },
+        {
+          "fill": "satellite-place-column",
+          "label": "Name of the place column",
+          "value": "municipio"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Sample a raster at points or over areas"
+        },
+        {
+          "run": true
+        },
+        {
+          "note": "Each municipality's mean height beside its median ground temperature."
+        },
+        {
+          "add": "relate_table",
+          "as": "beside"
+        },
+        {
+          "connect": {
+            "from": "median",
+            "to": "beside",
+            "port": "records"
+          }
+        },
+        {
+          "connect": {
+            "from": "heights",
+            "to": "beside",
+            "port": "related"
+          }
+        },
+        {
+          "select": "beside"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Relate a column from another table"
+        },
+        {
+          "choose": "relate-on",
+          "label": "Matched on, in the first table",
+          "value": "municipio",
+          "dialog": "Relate a column from another table"
+        },
+        {
+          "choose": "relate-bring",
+          "label": "Bring across",
+          "value": "elevation_m",
+          "dialog": "Relate a column from another table"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Relate a column from another table"
+        },
+        {
+          "note": "Higher land is cooler. To ask whether neighbouring municipalities are alike beyond what height explains, fit the temperature on height and keep what is left over, each municipality's residual."
+        },
+        {
+          "run": true
+        },
+        {
+          "add": "regression",
+          "as": "model"
+        },
+        {
+          "connect": {
+            "from": "beside",
+            "to": "model",
+            "port": "records"
+          }
+        },
+        {
+          "select": "model"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Regression"
+        },
+        {
+          "choose": "reg-family",
+          "label": "Model",
+          "value": "linear",
+          "shown": "Linear regression · differences",
+          "dialog": "Regression"
+        },
+        {
+          "choose": "reg-outcome",
+          "label": "Outcome",
+          "value": "LST_Day_1km",
+          "dialog": "Regression"
+        },
+        {
+          "choose": "reg-exposure",
+          "label": "Exposure",
+          "value": "elevation_m",
+          "dialog": "Regression"
+        },
+        {
+          "choose": "reg-exposure-as",
+          "label": "Exposure is",
+          "value": "numeric",
+          "shown": "Numeric",
+          "dialog": "Regression"
+        },
+        {
+          "choose": "reg-gives",
+          "label": "Gives",
+          "value": "rows",
+          "shown": "Each row with its fitted value and residual",
+          "dialog": "Regression"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Regression"
+        },
+        {
+          "fill": "regression-label",
+          "label": "Label",
+          "value": "Ground temperature on height"
+        },
+        {
+          "note": "Two joins onto the 92 municipalities, one for the temperature and one for the residual: a join carries one column onto the areas."
+        },
+        {
+          "add": "join_table_to_area",
+          "as": "withTemperature"
+        },
+        {
+          "connect": {
+            "from": "model",
+            "to": "withTemperature",
+            "port": "records"
+          }
+        },
+        {
+          "connect": {
+            "from": "state",
+            "to": "withTemperature",
+            "port": "area"
+          }
+        },
+        {
+          "add": "join_table_to_area",
+          "as": "withResidual"
+        },
+        {
+          "connect": {
+            "from": "model",
+            "to": "withResidual",
+            "port": "records"
+          }
+        },
+        {
+          "connect": {
+            "from": "state",
+            "to": "withResidual",
+            "port": "area"
+          }
+        },
+        {
+          "run": true
+        },
+        {
+          "select": "withTemperature"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Join a table to the study area"
+        },
+        {
+          "choose": "join-key",
+          "label": "Column naming each part",
+          "value": "municipio",
+          "dialog": "Join a table to the study area"
+        },
+        {
+          "choose": "join-normalisation",
+          "label": "Match names",
+          "value": "exact",
+          "shown": "Exactly as written, capitals aside",
+          "dialog": "Join a table to the study area"
+        },
+        {
+          "choose": "join-value",
+          "label": "Column to map",
+          "value": "LST_Day_1km",
+          "dialog": "Join a table to the study area"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Join a table to the study area"
+        },
+        {
+          "fill": "join-label",
+          "label": "Label",
+          "value": "Each municipality with its temperature"
+        },
+        {
+          "select": "withResidual"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Join a table to the study area"
+        },
+        {
+          "choose": "join-key",
+          "label": "Column naming each part",
+          "value": "municipio",
+          "dialog": "Join a table to the study area"
+        },
+        {
+          "choose": "join-normalisation",
+          "label": "Match names",
+          "value": "exact",
+          "shown": "Exactly as written, capitals aside",
+          "dialog": "Join a table to the study area"
+        },
+        {
+          "choose": "join-value",
+          "label": "Column to map",
+          "value": "residual",
+          "dialog": "Join a table to the study area"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Join a table to the study area"
+        },
+        {
+          "fill": "join-label",
+          "label": "Label",
+          "value": "Each municipality with its residual"
+        },
+        {
+          "note": "Each layer tested against itself: are neighbouring municipalities more alike than chance would make them? Neighbours share a border. The p-values come from 999 shuffles; the seed is fixed so the result repeats."
+        },
+        {
+          "add": "spatial_autocorrelation",
+          "as": "temperatureTest"
+        },
+        {
+          "connect": {
+            "from": "withTemperature",
+            "to": "temperatureTest",
+            "port": "polygons"
+          }
+        },
+        {
+          "add": "spatial_autocorrelation",
+          "as": "residualTest"
+        },
+        {
+          "connect": {
+            "from": "withResidual",
+            "to": "residualTest",
+            "port": "polygons"
+          }
+        },
+        {
+          "run": true
+        },
+        {
+          "select": "temperatureTest"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Spatial autocorrelation"
+        },
+        {
+          "choose": "ac-value",
+          "label": "The value to test",
+          "value": "LST_Day_1km",
+          "dialog": "Spatial autocorrelation"
+        },
+        {
+          "fill": "ac-seed",
+          "label": "Seed",
+          "value": "20241231",
+          "dialog": "Spatial autocorrelation"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Spatial autocorrelation"
+        },
+        {
+          "fill": "autocorrelation-label",
+          "label": "Label",
+          "value": "Ground temperature against its neighbours"
+        },
+        {
+          "select": "residualTest"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Spatial autocorrelation"
+        },
+        {
+          "choose": "ac-value",
+          "label": "The value to test",
+          "value": "residual",
+          "dialog": "Spatial autocorrelation"
+        },
+        {
+          "fill": "ac-seed",
+          "label": "Seed",
+          "value": "20241231",
+          "dialog": "Spatial autocorrelation"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Spatial autocorrelation"
+        },
+        {
+          "fill": "autocorrelation-label",
+          "label": "Label",
+          "value": "What height leaves, against its neighbours"
+        },
+        {
+          "add": "map_output",
+          "as": "temperatureMap"
+        },
+        {
+          "select": "temperatureMap"
+        },
+        {
+          "choose": "map-add-layer",
+          "label": "Add a layer",
+          "value": "Ground temperature against its neighbours · polygons"
+        },
+        {
+          "fill": "map-label",
+          "label": "Label",
+          "value": "Ground temperature: alike neighbours"
+        },
+        {
+          "add": "map_output",
+          "as": "residualMap"
+        },
+        {
+          "select": "residualMap"
+        },
+        {
+          "choose": "map-add-layer",
+          "label": "Add a layer",
+          "value": "What height leaves, against its neighbours · polygons"
+        },
+        {
+          "fill": "map-label",
+          "label": "Label",
+          "value": "Once height is accounted for: alike neighbours"
+        },
+        {
+          "run": true
+        },
+        {
+          "see": "each municipality shaded by its label: high among high, low among low, or not distinguishable from chance",
+          "check": "Moran's I"
+        }
+      ]
     }
   ]
 }
