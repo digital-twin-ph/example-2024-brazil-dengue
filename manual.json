@@ -5264,6 +5264,475 @@
         {
           "see": "each municipality shaded by its label: high among high, low among low, or not distinguishable from chance",
           "check": "Moran's I"
+        },
+        {
+          "note": "Beside the ground, dengue itself: the 2024 cases and population of the incidence workflow, read again from the same file, each totalled by municipality, cases summed and the population, the same every week, taken once as its maximum."
+        },
+        {
+          "add": "table_input",
+          "as": "wide"
+        },
+        {
+          "select": "wide"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Tabular data"
+        },
+        {
+          "click": "#table-tab-remote",
+          "label": "From an address",
+          "dialog": "Tabular data"
+        },
+        {
+          "fill": "table-url",
+          "label": "URL of a CSV, Stata file or zip",
+          "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2024-brazil-dengue/9b1581c8e0178dab243059f28bea93189e2b987f/data/dengue-rj-2024.csv",
+          "dialog": "Tabular data"
+        },
+        {
+          "click": "#table-fetch",
+          "label": "Fetch",
+          "dialog": "Tabular data"
+        },
+        {
+          "choose": "table-shape",
+          "label": "Shape of the file",
+          "value": "wide",
+          "shown": "Wide · one row per subject, a column per variable",
+          "dialog": "Tabular data"
+        },
+        {
+          "click": "#table-keys-choose",
+          "label": "Include these columns…",
+          "dialog": "Tabular data",
+          "opens": "Key columns"
+        },
+        {
+          "fill": "table-keys-paste",
+          "label": "Columns to keep, pasted or typed",
+          "value": "data_iniSE, municipio",
+          "dialog": "Key columns"
+        },
+        {
+          "click": "#table-keys-keep",
+          "label": "Keep these",
+          "dialog": "Key columns"
+        },
+        {
+          "click": "#table-keys-done",
+          "label": "Done",
+          "dialog": "Key columns"
+        },
+        {
+          "click": "#table-values-choose",
+          "label": "Choose value columns…",
+          "dialog": "Tabular data",
+          "opens": "Value columns"
+        },
+        {
+          "fill": "table-values-paste",
+          "label": "Columns to keep, pasted or typed",
+          "value": "casos, pop",
+          "dialog": "Value columns"
+        },
+        {
+          "click": "#table-values-keep",
+          "label": "Keep these",
+          "dialog": "Value columns"
+        },
+        {
+          "click": "#table-values-done",
+          "label": "Done",
+          "dialog": "Value columns"
+        },
+        {
+          "click": "#table-save",
+          "label": "Apply",
+          "dialog": "Tabular data"
+        },
+        {
+          "add": "select_rows",
+          "as": "year"
+        },
+        {
+          "connect": {
+            "from": "wide",
+            "to": "year",
+            "port": "records"
+          }
+        },
+        {
+          "select": "year"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Select rows by value"
+        },
+        {
+          "choose": "select-key",
+          "label": "Key column to choose by",
+          "value": "data_iniSE"
+        },
+        {
+          "choose": "select-mode",
+          "label": "Keep",
+          "value": "range",
+          "shown": "A range of dates"
+        },
+        {
+          "fill": "select-from",
+          "label": "From",
+          "value": "2023-12-31"
+        },
+        {
+          "fill": "select-to",
+          "label": "To",
+          "value": "2024-12-28"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Select rows by value"
+        },
+        {
+          "add": "select_rows",
+          "as": "cases"
+        },
+        {
+          "connect": {
+            "from": "year",
+            "to": "cases",
+            "port": "records"
+          }
+        },
+        {
+          "select": "cases"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Select rows by value"
+        },
+        {
+          "choose": "select-key",
+          "label": "Key column to choose by",
+          "value": "measure"
+        },
+        {
+          "click": "label:has(> input[data-select-value=\"casos\"])",
+          "label": "casos"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Select rows by value"
+        },
+        {
+          "add": "group_table",
+          "as": "casesTotal"
+        },
+        {
+          "connect": {
+            "from": "cases",
+            "to": "casesTotal",
+            "port": "records"
+          }
+        },
+        {
+          "select": "casesTotal"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Total within groups"
+        },
+        {
+          "tick": "group-keep",
+          "label": "Key columns to keep",
+          "values": [
+            "municipio",
+            "measure"
+          ],
+          "dialog": "Total within groups"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Total within groups"
+        },
+        {
+          "add": "select_rows",
+          "as": "people"
+        },
+        {
+          "connect": {
+            "from": "year",
+            "to": "people",
+            "port": "records"
+          }
+        },
+        {
+          "select": "people"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Select rows by value"
+        },
+        {
+          "choose": "select-key",
+          "label": "Key column to choose by",
+          "value": "measure"
+        },
+        {
+          "click": "label:has(> input[data-select-value=\"pop\"])",
+          "label": "pop"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Select rows by value"
+        },
+        {
+          "add": "group_table",
+          "as": "population"
+        },
+        {
+          "connect": {
+            "from": "people",
+            "to": "population",
+            "port": "records"
+          }
+        },
+        {
+          "select": "population"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Total within groups"
+        },
+        {
+          "tick": "group-keep",
+          "label": "Key columns to keep",
+          "values": [
+            "municipio",
+            "measure"
+          ],
+          "dialog": "Total within groups"
+        },
+        {
+          "choose": "group-aggregate",
+          "label": "Aggregate",
+          "value": "maximum",
+          "shown": "Maximum",
+          "dialog": "Total within groups"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Total within groups"
+        },
+        {
+          "note": "Each total joined to the municipalities, one after the other: the cases first, then the population onto the same polygons, which keep the cases."
+        },
+        {
+          "add": "join_table_to_area",
+          "as": "withCases"
+        },
+        {
+          "connect": {
+            "from": "casesTotal",
+            "to": "withCases",
+            "port": "records"
+          }
+        },
+        {
+          "connect": {
+            "from": "state",
+            "to": "withCases",
+            "port": "area"
+          }
+        },
+        {
+          "add": "join_table_to_area",
+          "as": "withPopulation"
+        },
+        {
+          "connect": {
+            "from": "population",
+            "to": "withPopulation",
+            "port": "records"
+          }
+        },
+        {
+          "connect": {
+            "from": "withCases",
+            "to": "withPopulation",
+            "port": "polygons"
+          }
+        },
+        {
+          "run": true
+        },
+        {
+          "select": "withCases"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Join a table to the study area"
+        },
+        {
+          "choose": "join-key",
+          "label": "Column naming each part",
+          "value": "municipio",
+          "dialog": "Join a table to the study area"
+        },
+        {
+          "choose": "join-normalisation",
+          "label": "Match names",
+          "value": "exact",
+          "shown": "Exactly as written, capitals aside",
+          "dialog": "Join a table to the study area"
+        },
+        {
+          "choose": "join-value",
+          "label": "Column to map",
+          "value": "casos",
+          "dialog": "Join a table to the study area"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Join a table to the study area"
+        },
+        {
+          "fill": "join-label",
+          "label": "Label",
+          "value": "Each municipality with its cases"
+        },
+        {
+          "select": "withPopulation"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Join a table to the study area"
+        },
+        {
+          "choose": "join-key",
+          "label": "Column naming each part",
+          "value": "municipio",
+          "dialog": "Join a table to the study area"
+        },
+        {
+          "choose": "join-normalisation",
+          "label": "Match names",
+          "value": "exact",
+          "shown": "Exactly as written, capitals aside",
+          "dialog": "Join a table to the study area"
+        },
+        {
+          "choose": "join-value",
+          "label": "Column to map",
+          "value": "pop",
+          "dialog": "Join a table to the study area"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Join a table to the study area"
+        },
+        {
+          "fill": "join-label",
+          "label": "Label",
+          "value": "And its population"
+        },
+        {
+          "note": "Tested as a rate, not as a value: each municipality's cases per person are standardised first (Assunção and Reis), so a small municipality's few cases do not make a cluster beside Rio de Janeiro city's millions."
+        },
+        {
+          "add": "spatial_autocorrelation",
+          "as": "rateTest"
+        },
+        {
+          "connect": {
+            "from": "withPopulation",
+            "to": "rateTest",
+            "port": "polygons"
+          }
+        },
+        {
+          "run": true
+        },
+        {
+          "select": "rateTest"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Spatial autocorrelation"
+        },
+        {
+          "click": "label:has(> input[name=\"ac-measure\"][value=\"rate\"])",
+          "label": "A rate: events and a population, standardised first",
+          "dialog": "Spatial autocorrelation"
+        },
+        {
+          "choose": "ac-events",
+          "label": "Events: the cases in each area",
+          "value": "casos",
+          "dialog": "Spatial autocorrelation"
+        },
+        {
+          "choose": "ac-population",
+          "label": "Population at risk",
+          "value": "pop",
+          "dialog": "Spatial autocorrelation"
+        },
+        {
+          "fill": "ac-seed",
+          "label": "Seed",
+          "value": "20241231",
+          "dialog": "Spatial autocorrelation"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Spatial autocorrelation"
+        },
+        {
+          "fill": "autocorrelation-label",
+          "label": "Label",
+          "value": "Dengue per person against its neighbours"
+        },
+        {
+          "add": "map_output",
+          "as": "rateMap"
+        },
+        {
+          "select": "rateMap"
+        },
+        {
+          "choose": "map-add-layer",
+          "label": "Add a layer",
+          "value": "Dengue per person against its neighbours · polygons"
+        },
+        {
+          "fill": "map-label",
+          "label": "Label",
+          "value": "Dengue per person, 2024: alike neighbours"
+        },
+        {
+          "run": true
+        },
+        {
+          "see": "each municipality shaded by its label, from its dengue rate standardised first",
+          "check": "casos per pop"
         }
       ]
     }
