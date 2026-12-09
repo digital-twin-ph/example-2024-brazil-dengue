@@ -4574,8 +4574,13 @@
           "run": true
         },
         {
-          "see": "brown contour lines over the state, the thicker ones labelled with their height",
-          "check": "Contour lines every 100 m, thicker every 500 m"
+          "click": "#result-tabs [data-output]:has-text(\"Contour lines over the state\")",
+          "label": "Contour lines over the state"
+        },
+        {
+          "see": "brown contour lines over the state, the thicker ones labelled with their height, and the key naming the interval",
+          "check": "Contour lines every 100 m, thicker every 500 m",
+          "within": "#map-communication-key"
         }
       ]
     },
