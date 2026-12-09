@@ -4498,6 +4498,84 @@
         {
           "see": "one dot for each municipality: its mean height across, its median ground temperature up",
           "check": "Mean surface height"
+        },
+        {
+          "note": "The same Copernicus DEM files, read into one raster over the state, then traced into contour lines: every 100 m, every fifth line thicker and labelled with its height."
+        },
+        {
+          "add": "raster_input",
+          "as": "surface"
+        },
+        {
+          "connect": {
+            "from": "state",
+            "to": "surface",
+            "port": "area"
+          }
+        },
+        {
+          "connect": {
+            "from": "dem",
+            "to": "surface",
+            "port": "files"
+          }
+        },
+        {
+          "add": "contour_lines",
+          "as": "contours"
+        },
+        {
+          "connect": {
+            "from": "surface",
+            "to": "contours",
+            "port": "raster"
+          }
+        },
+        {
+          "select": "contours"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Contour lines"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Contour lines"
+        },
+        {
+          "add": "map_output",
+          "as": "relief"
+        },
+        {
+          "connect": {
+            "from": "state",
+            "to": "relief",
+            "port": "area"
+          }
+        },
+        {
+          "connect": {
+            "from": "contours",
+            "to": "relief",
+            "port": "lines"
+          }
+        },
+        {
+          "select": "relief"
+        },
+        {
+          "fill": "map-label",
+          "label": "Label",
+          "value": "Contour lines over the state"
+        },
+        {
+          "run": true
+        },
+        {
+          "see": "brown contour lines over the state, the thicker ones labelled with their height",
+          "check": "Contour lines every 100 m, thicker every 500 m"
         }
       ]
     },
