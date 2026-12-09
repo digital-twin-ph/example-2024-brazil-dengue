@@ -574,7 +574,32 @@
           "dialog": "Total within groups"
         },
         {
-          "add": "append_rows",
+          "add": "table_output",
+          "as": "populationShown"
+        },
+        {
+          "connect": {
+            "from": "population",
+            "to": "populationShown",
+            "port": "table"
+          }
+        },
+        {
+          "select": "populationShown"
+        },
+        {
+          "fill": "table-label",
+          "label": "Label",
+          "value": "Population by municipality, 2024"
+        },
+        {
+          "note": "Run once now: the joins below are decided against the tables this run makes."
+        },
+        {
+          "run": true
+        },
+        {
+          "add": "relate_table",
           "as": "both"
         },
         {
@@ -588,8 +613,33 @@
           "connect": {
             "from": "population",
             "to": "both",
-            "port": "records_2"
+            "port": "related"
           }
+        },
+        {
+          "select": "both"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Relate a column from another table"
+        },
+        {
+          "choose": "relate-on",
+          "label": "Matched on, in the first table",
+          "value": "municipio",
+          "dialog": "Relate a column from another table"
+        },
+        {
+          "choose": "relate-bring",
+          "label": "Bring across",
+          "value": "pop",
+          "dialog": "Relate a column from another table"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Relate a column from another table"
         },
         {
           "note": "Notified cases per 100,000 residents in 2024. A ratio, not a proportion: a notification is an event, and one person can be notified twice."
@@ -4164,7 +4214,10 @@
           "dialog": "Total within groups"
         },
         {
-          "add": "append_rows",
+          "run": true
+        },
+        {
+          "add": "relate_table",
           "as": "both"
         },
         {
@@ -4178,8 +4231,33 @@
           "connect": {
             "from": "population",
             "to": "both",
-            "port": "records_2"
+            "port": "related"
           }
+        },
+        {
+          "select": "both"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Relate a column from another table"
+        },
+        {
+          "choose": "relate-on",
+          "label": "Matched on, in the first table",
+          "value": "municipio",
+          "dialog": "Relate a column from another table"
+        },
+        {
+          "choose": "relate-bring",
+          "label": "Bring across",
+          "value": "pop",
+          "dialog": "Relate a column from another table"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Relate a column from another table"
         },
         {
           "note": "Notified cases per 100,000 residents in 2024. A ratio, not a proportion: a notification is an event, and one person can be notified twice."
