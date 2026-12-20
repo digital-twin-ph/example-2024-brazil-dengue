@@ -2298,6 +2298,233 @@
           "dialog": "Chart"
         },
         {
+          "note": "The same seven models twice more, to read beside these. Poisson with its intervals unscaled, as if the weekly counts varied no more than Poisson allows. And negative binomial, which allows for the extra variation and states it as alpha and k = 1 / alpha, model by model."
+        },
+        {
+          "add": "regression",
+          "as": "plainModels"
+        },
+        {
+          "connect": {
+            "from": "lags",
+            "to": "plainModels",
+            "port": "records"
+          }
+        },
+        {
+          "select": "plainModels"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Regression"
+        },
+        {
+          "choose": "reg-family",
+          "label": "Model",
+          "value": "poisson",
+          "shown": "Poisson regression · rate ratios",
+          "dialog": "Regression"
+        },
+        {
+          "choose": "reg-outcome",
+          "label": "Outcome",
+          "value": "casos",
+          "dialog": "Regression"
+        },
+        {
+          "choose": "reg-exposure",
+          "label": "Exposure",
+          "value": "LST_Day_1km_+3d",
+          "dialog": "Regression"
+        },
+        {
+          "choose": "reg-exposure-as",
+          "label": "Exposure is",
+          "value": "numeric",
+          "shown": "Numeric",
+          "dialog": "Regression"
+        },
+        {
+          "tick": "reg-exposures",
+          "label": "Also fit, one model each, with",
+          "values": [
+            "LST_Day_1km_-11d",
+            "LST_Day_1km_-25d",
+            "LST_Day_1km_-39d",
+            "LST_Day_1km_-53d",
+            "LST_Day_1km_+17d",
+            "LST_Day_1km_+31d"
+          ],
+          "dialog": "Regression"
+        },
+        {
+          "choose": "reg-adjust-add",
+          "label": "Add a variable",
+          "value": "mes",
+          "dialog": "Regression"
+        },
+        {
+          "choose": "reg-kind-mes",
+          "label": "mes as",
+          "value": "categorical",
+          "shown": "Categorical",
+          "dialog": "Regression"
+        },
+        {
+          "choose": "reg-strata",
+          "label": "Strata, as fixed effects",
+          "value": "municipio",
+          "dialog": "Regression"
+        },
+        {
+          "choose": "reg-errors",
+          "label": "Intervals",
+          "value": "wald",
+          "dialog": "Regression"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Regression"
+        },
+        {
+          "fill": "regression-label",
+          "label": "Label",
+          "value": "Poisson, intervals unscaled"
+        },
+        {
+          "add": "table_output",
+          "as": "plainShown"
+        },
+        {
+          "connect": {
+            "from": "plainModels",
+            "to": "plainShown",
+            "port": "table"
+          }
+        },
+        {
+          "select": "plainShown"
+        },
+        {
+          "fill": "table-label",
+          "label": "Label",
+          "value": "Every Poisson model, intervals unscaled"
+        },
+        {
+          "add": "regression",
+          "as": "negbinModels"
+        },
+        {
+          "connect": {
+            "from": "lags",
+            "to": "negbinModels",
+            "port": "records"
+          }
+        },
+        {
+          "select": "negbinModels"
+        },
+        {
+          "click": "#configure-step",
+          "label": "Configure…",
+          "opens": "Regression"
+        },
+        {
+          "choose": "reg-family",
+          "label": "Model",
+          "value": "negbin",
+          "shown": "Negative binomial regression · rate ratios, counts that vary more",
+          "dialog": "Regression"
+        },
+        {
+          "choose": "reg-outcome",
+          "label": "Outcome",
+          "value": "casos",
+          "dialog": "Regression"
+        },
+        {
+          "choose": "reg-exposure",
+          "label": "Exposure",
+          "value": "LST_Day_1km_+3d",
+          "dialog": "Regression"
+        },
+        {
+          "choose": "reg-exposure-as",
+          "label": "Exposure is",
+          "value": "numeric",
+          "shown": "Numeric",
+          "dialog": "Regression"
+        },
+        {
+          "tick": "reg-exposures",
+          "label": "Also fit, one model each, with",
+          "values": [
+            "LST_Day_1km_-11d",
+            "LST_Day_1km_-25d",
+            "LST_Day_1km_-39d",
+            "LST_Day_1km_-53d",
+            "LST_Day_1km_+17d",
+            "LST_Day_1km_+31d"
+          ],
+          "dialog": "Regression"
+        },
+        {
+          "choose": "reg-adjust-add",
+          "label": "Add a variable",
+          "value": "mes",
+          "dialog": "Regression"
+        },
+        {
+          "choose": "reg-kind-mes",
+          "label": "mes as",
+          "value": "categorical",
+          "shown": "Categorical",
+          "dialog": "Regression"
+        },
+        {
+          "choose": "reg-strata",
+          "label": "Strata, as fixed effects",
+          "value": "municipio",
+          "dialog": "Regression"
+        },
+        {
+          "choose": "reg-errors",
+          "label": "Intervals",
+          "value": "wald",
+          "dialog": "Regression"
+        },
+        {
+          "click": "#config-apply",
+          "label": "Apply",
+          "dialog": "Regression"
+        },
+        {
+          "fill": "regression-label",
+          "label": "Label",
+          "value": "Negative binomial"
+        },
+        {
+          "add": "table_output",
+          "as": "negbinShown"
+        },
+        {
+          "connect": {
+            "from": "negbinModels",
+            "to": "negbinShown",
+            "port": "table"
+          }
+        },
+        {
+          "select": "negbinShown"
+        },
+        {
+          "fill": "table-label",
+          "label": "Label",
+          "value": "Every negative binomial model, by shift"
+        },
+        {
           "run": true
         },
         {
@@ -2307,6 +2534,14 @@
         {
           "see": "the lag-response plot: seven points with their 95% intervals, the two leads right of the others, on a log scale, the dashed line at 1 marking no association",
           "check": "Rate ratio per °C at each lag"
+        },
+        {
+          "see": "the same seven Poisson models with their intervals unscaled: the same rate ratios, each interval narrower by the square root of its model's Pearson dispersion",
+          "check": "Every Poisson model, intervals unscaled"
+        },
+        {
+          "see": "the seven models as negative binomial: each shift's rate ratio and its interval, and each model's alpha and k, the rows whose role is dispersion",
+          "check": "Every negative binomial model, by shift"
         }
       ]
     },
