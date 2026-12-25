@@ -107,7 +107,7 @@
           "dialog": "Tabular data"
         },
         {
-          "click": "#table-save",
+          "click": "#table-dialog #config-apply",
           "label": "Apply",
           "dialog": "Tabular data"
         },
@@ -379,7 +379,7 @@
           "dialog": "Value columns"
         },
         {
-          "click": "#table-save",
+          "click": "#table-dialog #config-apply",
           "label": "Apply",
           "dialog": "Tabular data"
         },
@@ -757,18 +757,18 @@
         {
           "click": "#configure-step",
           "label": "Configure…",
-          "opens": "Choose your study area"
+          "opens": "Study area"
         },
         {
           "click": "#area-boundary-source summary",
           "label": "Use an administrative boundary",
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
           "fill": "area-iso",
           "label": "Country",
           "value": "Brazil",
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
           "note": "Level stays at ADM2, the municipalities."
@@ -776,7 +776,7 @@
         {
           "click": "#area-boundary-check",
           "label": "Check this level",
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
           "pick": "area-boundary-pick",
@@ -875,17 +875,17 @@
             "Vassouras",
             "Volta Redonda"
           ],
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
           "click": "#area-boundary-use",
           "label": "Use the selected units",
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
-          "click": "#area-apply",
-          "label": "Apply study area",
-          "dialog": "Choose your study area"
+          "click": "#area-dialog #config-apply",
+          "label": "Apply",
+          "dialog": "Study area"
         },
         {
           "add": "join_table_to_area",
@@ -979,29 +979,29 @@
         {
           "click": "#configure-step",
           "label": "Configure…",
-          "opens": "Choose your study area"
+          "opens": "Study area"
         },
         {
           "click": "#area-project-source summary",
           "label": "Use a study area from this project",
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
           "choose": "area-project-pick",
           "label": "Study area",
           "value": "0",
           "shown": "Where was incidence highest?",
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
           "click": "#area-project-use",
           "label": "Use this study area",
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
-          "click": "#area-apply",
-          "label": "Apply study area",
-          "dialog": "Choose your study area"
+          "click": "#area-dialog #config-apply",
+          "label": "Apply",
+          "dialog": "Study area"
         },
         {
           "note": "The satellite: MODIS land surface temperature, 8-day composites at 1 km, on Planetary Computer with no account. It is the temperature of the ground's surface where the sky was clear, not the air's."
@@ -1631,7 +1631,7 @@
           "dialog": "Tabular data"
         },
         {
-          "click": "#table-save",
+          "click": "#table-dialog #config-apply",
           "label": "Apply",
           "dialog": "Tabular data"
         },
@@ -1696,29 +1696,29 @@
         {
           "click": "#configure-step",
           "label": "Configure…",
-          "opens": "Choose your study area"
+          "opens": "Study area"
         },
         {
           "click": "#area-project-source summary",
           "label": "Use a study area from this project",
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
           "choose": "area-project-pick",
           "label": "Study area",
           "value": "0",
           "shown": "Where was incidence highest?",
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
           "click": "#area-project-use",
           "label": "Use this study area",
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
-          "click": "#area-apply",
-          "label": "Apply study area",
-          "dialog": "Choose your study area"
+          "click": "#area-dialog #config-apply",
+          "label": "Apply",
+          "dialog": "Study area"
         },
         {
           "note": "The satellite: MODIS land surface temperature, 8-day composites at 1 km, on Planetary Computer with no account. It is the temperature of the ground's surface where the sky was clear, not the air's."
@@ -2631,7 +2631,7 @@
           "dialog": "Tabular data"
         },
         {
-          "click": "#table-save",
+          "click": "#table-dialog #config-apply",
           "label": "Apply",
           "dialog": "Tabular data"
         },
@@ -2794,7 +2794,7 @@
           "dialog": "Tabular data"
         },
         {
-          "click": "#table-save",
+          "click": "#table-dialog #config-apply",
           "label": "Apply",
           "dialog": "Tabular data"
         },
@@ -2897,29 +2897,29 @@
         {
           "click": "#configure-step",
           "label": "Configure…",
-          "opens": "Choose your study area"
+          "opens": "Study area"
         },
         {
           "click": "#area-project-source summary",
           "label": "Use a study area from this project",
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
           "choose": "area-project-pick",
           "label": "Study area",
           "value": "0",
           "shown": "Where was incidence highest?",
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
           "click": "#area-project-use",
           "label": "Use this study area",
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
-          "click": "#area-apply",
-          "label": "Apply study area",
-          "dialog": "Choose your study area"
+          "click": "#area-dialog #config-apply",
+          "label": "Apply",
+          "dialog": "Study area"
         },
         {
           "note": "MODIS land surface temperature, every 8-day period from 2010 to 2025: about 1,450 files from Terra, the satellite this workflow uses."
@@ -3743,29 +3743,29 @@
         {
           "click": "#configure-step",
           "label": "Configure…",
-          "opens": "Choose your study area"
+          "opens": "Study area"
         },
         {
           "click": "#area-project-source summary",
           "label": "Use a study area from this project",
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
           "choose": "area-project-pick",
           "label": "Study area",
           "value": "0",
           "shown": "Where was incidence highest?",
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
           "click": "#area-project-use",
           "label": "Use this study area",
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
-          "click": "#area-apply",
-          "label": "Apply study area",
-          "dialog": "Choose your study area"
+          "click": "#area-dialog #config-apply",
+          "label": "Apply",
+          "dialog": "Study area"
         },
         {
           "note": "The satellite: MODIS land surface temperature, 8-day composites at 1 km, on Planetary Computer with no account. It is the temperature of the ground's surface where the sky was clear, not the air's."
@@ -4254,7 +4254,7 @@
           "dialog": "Value columns"
         },
         {
-          "click": "#table-save",
+          "click": "#table-dialog #config-apply",
           "label": "Apply",
           "dialog": "Tabular data"
         },
@@ -4845,29 +4845,29 @@
         {
           "click": "#configure-step",
           "label": "Configure…",
-          "opens": "Choose your study area"
+          "opens": "Study area"
         },
         {
           "click": "#area-project-source summary",
           "label": "Use a study area from this project",
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
           "choose": "area-project-pick",
           "label": "Study area",
           "value": "0",
           "shown": "Where was incidence highest?",
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
           "click": "#area-project-use",
           "label": "Use this study area",
-          "dialog": "Choose your study area"
+          "dialog": "Study area"
         },
         {
-          "click": "#area-apply",
-          "label": "Apply study area",
-          "dialog": "Choose your study area"
+          "click": "#area-dialog #config-apply",
+          "label": "Apply",
+          "dialog": "Study area"
         },
         {
           "note": "The satellite: MODIS land surface temperature, 8-day composites at 1 km, on Planetary Computer with no account. It is the temperature of the ground's surface where the sky was clear, not the air's."
@@ -5666,7 +5666,7 @@
           "dialog": "Value columns"
         },
         {
-          "click": "#table-save",
+          "click": "#table-dialog #config-apply",
           "label": "Apply",
           "dialog": "Tabular data"
         },
