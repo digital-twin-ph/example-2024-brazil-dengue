@@ -1035,8 +1035,8 @@
           "dialog": "Find satellite products"
         },
         {
-          "click": "#sat-close",
-          "label": "Done",
+          "click": "#config-apply",
+          "label": "Apply",
           "dialog": "Find satellite products"
         },
         {
@@ -1091,8 +1091,8 @@
           "dialog": "Search a satellite catalog"
         },
         {
-          "click": "#cat-close",
-          "label": "Done",
+          "click": "#config-apply",
+          "label": "Apply",
           "dialog": "Search a satellite catalog"
         },
         {
@@ -1752,8 +1752,8 @@
           "dialog": "Find satellite products"
         },
         {
-          "click": "#sat-close",
-          "label": "Done",
+          "click": "#config-apply",
+          "label": "Apply",
           "dialog": "Find satellite products"
         },
         {
@@ -1816,8 +1816,8 @@
           "dialog": "Search a satellite catalog"
         },
         {
-          "click": "#cat-close",
-          "label": "Done",
+          "click": "#config-apply",
+          "label": "Apply",
           "dialog": "Search a satellite catalog"
         },
         {
@@ -2953,8 +2953,8 @@
           "dialog": "Find satellite products"
         },
         {
-          "click": "#sat-close",
-          "label": "Done",
+          "click": "#config-apply",
+          "label": "Apply",
           "dialog": "Find satellite products"
         },
         {
@@ -3014,8 +3014,8 @@
           "dialog": "Search a satellite catalog"
         },
         {
-          "click": "#cat-close",
-          "label": "Done",
+          "click": "#config-apply",
+          "label": "Apply",
           "dialog": "Search a satellite catalog"
         },
         {
@@ -3799,8 +3799,8 @@
           "dialog": "Find satellite products"
         },
         {
-          "click": "#sat-close",
-          "label": "Done",
+          "click": "#config-apply",
+          "label": "Apply",
           "dialog": "Find satellite products"
         },
         {
@@ -3863,8 +3863,8 @@
           "dialog": "Search a satellite catalog"
         },
         {
-          "click": "#cat-close",
-          "label": "Done",
+          "click": "#config-apply",
+          "label": "Apply",
           "dialog": "Search a satellite catalog"
         },
         {
@@ -4038,8 +4038,8 @@
           "dialog": "Find satellite products"
         },
         {
-          "click": "#sat-close",
-          "label": "Done",
+          "click": "#config-apply",
+          "label": "Apply",
           "dialog": "Find satellite products"
         },
         {
@@ -4079,8 +4079,8 @@
           "dialog": "Search a satellite catalog"
         },
         {
-          "click": "#cat-close",
-          "label": "Done",
+          "click": "#config-apply",
+          "label": "Apply",
           "dialog": "Search a satellite catalog"
         },
         {
@@ -4901,8 +4901,8 @@
           "dialog": "Find satellite products"
         },
         {
-          "click": "#sat-close",
-          "label": "Done",
+          "click": "#config-apply",
+          "label": "Apply",
           "dialog": "Find satellite products"
         },
         {
@@ -4965,8 +4965,8 @@
           "dialog": "Search a satellite catalog"
         },
         {
-          "click": "#cat-close",
-          "label": "Done",
+          "click": "#config-apply",
+          "label": "Apply",
           "dialog": "Search a satellite catalog"
         },
         {
@@ -5140,8 +5140,8 @@
           "dialog": "Find satellite products"
         },
         {
-          "click": "#sat-close",
-          "label": "Done",
+          "click": "#config-apply",
+          "label": "Apply",
           "dialog": "Find satellite products"
         },
         {
@@ -5181,8 +5181,8 @@
           "dialog": "Search a satellite catalog"
         },
         {
-          "click": "#cat-close",
-          "label": "Done",
+          "click": "#config-apply",
+          "label": "Apply",
           "dialog": "Search a satellite catalog"
         },
         {
