@@ -4735,7 +4735,7 @@
           "check": "Mean surface height"
         },
         {
-          "note": "The same Copernicus DEM files, read into one raster over the state, then traced into contour lines: every 100 m, every fifth line thicker and labelled with its height."
+          "note": "The same Copernicus DEM files, read into one raster, kept to the state's outline, then traced into contour lines: every 100 m, every fifth line thicker and labelled with its height."
         },
         {
           "add": "raster_input",
@@ -4756,12 +4756,42 @@
           }
         },
         {
+          "add": "clip_raster",
+          "as": "within"
+        },
+        {
+          "connect": {
+            "from": "state",
+            "to": "within",
+            "port": "area"
+          }
+        },
+        {
+          "connect": {
+            "from": "surface",
+            "to": "within",
+            "port": "raster"
+          }
+        },
+        {
+          "select": "within"
+        },
+        {
+          "fill": "clip-raster-label",
+          "label": "Label",
+          "value": "The DEM within the state"
+        },
+        {
+          "click": "[data-label-form=\"clip-raster-label\"] button",
+          "label": "Apply label"
+        },
+        {
           "add": "contour_lines",
           "as": "contours"
         },
         {
           "connect": {
-            "from": "surface",
+            "from": "within",
             "to": "contours",
             "port": "raster"
           }
