@@ -9,6 +9,8 @@ prediction of municipal dengue incidence beyond seasonal patterns and past notif
 satellite measurement, land surface temperature per municipality. The fourth workflow relates the two, with lags. Fieldwork
 experiment 180.
 
+The project is set to write towards **Surveillance report, ECDC style** (`surveillance-ecdc`), **Publication** (`publication`), and **Story map** (`story-map`). It carries an eight-chapter Story Map spanning all seven workflows (2024 epidemic curve, municipal incidence map, median Terra ground temperature, 2024 lag–response and lead falsification test, 2010–2025 within-stratum lag–response, 100 m Copernicus DEM contour lines, elevation-adjusted temperature clusters, and rate-standardised 2024 dengue incidence clusters), alongside the 18 literature and satellite notes plus 8 draft `Results` chapter notes and draft Story Map / ECDC summary parts marked for practitioner review.
+
 ## The questions
 
 | Workflow | Nodes | What it shows |
